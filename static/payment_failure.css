@@ -1,0 +1,59 @@
+/* payment_failure.css */
+
+body {
+    background-color: var(--light-ui-bg);
+    transition: background-color 0.3s ease;
+}
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+    border-radius: var(--border-radius-lg);
+    background-color: var(--card-bg);
+    box-shadow: 0 10px 30px var(--shadow-md);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+h1 {
+    color: var(--button-red);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+p {
+    font-size: 1.1em;
+    color: var(--dark-text);
+    margin: 10px 0;
+    transition: color 0.3s ease;
+}
+.reason {
+    background-color: #ffebee;
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    margin-top: 20px;
+    border: 1px solid #f44336;
+    color: #c62828;
+    font-weight: 500;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+body.dark-theme .reason {
+    background-color: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-text);
+}
+.retry-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: white;
+    background-color: var(--primary-accent);
+    border: none;
+    border-radius: var(--border-radius-md);
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.retry-button:hover {
+    background-color: var(--primary-accent-dark);
+    transform: translateY(-2px);
+}

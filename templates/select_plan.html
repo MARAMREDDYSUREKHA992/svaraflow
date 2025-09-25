@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Plan & Billing</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <style>
+    /* --- Root Variables for Consistent Styling (ElevenLabs Inspired for consistency) --- */
+    :root {
+        --primary-bg: #f0f2f5; 
+        --secondary-bg: #ffffff; 
+        --sidebar-bg: #f8f9fa; 
+        --border-color: #e0e0e0; 
+        --text-color: #333333; 
+        --text-light: #6c757d; 
+        --accent-blue: #007bff; 
+        --accent-purple: #6f42c4; 
+        --accent-green: #28a745; 
+        --shadow-sm: rgba(0, 0, 0, 0.05); 
+        --border-radius-lg: 16px; 
+        --border-radius-md: 10px;
+        --shadow-md: rgba(0, 0, 0, 0.12);
+        --shadow-xl: rgba(0, 0, 0, 0.30);
+    }
+
+    /* Dark Theme Variables */
+    body.dark-theme {
+        --primary-bg: #1e2025; 
+        --secondary-bg: #2d303a; 
+        --sidebar-bg: #272a30; 
+        --border-color: #3e424c; 
+        --text-color: #e0e0e0; 
+        --text-light: #adb5bd; 
+        --accent-blue: #559bff; 
+        --accent-purple: #8578ff; 
+        --accent-green: #66bb6a; 
+        --shadow-sm: rgba(0, 0, 0, 0.2); 
+        --shadow-md: rgba(0, 0, 0, 0.3);
+        --shadow-xl: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Base styles and font */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--primary-bg); /* Use primary-bg from root variables */
+        color: var(--text-color); /* Use global text color */
+    }
+
+    /* Refined style for the "Current Plan" banner */
+    .active-plan-banner::before {
+        content: "Current Plan";
+        position: absolute;
+        top: 16px;
+        right: -44px;
+        z-index: 10;
+        transform: rotate(45deg);
+        background-color: var(--accent-purple); /* Use accent-purple */
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+        padding-top: 0.375rem;
+        padding-bottom: 0.375rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Styles for the new feedback modal */
+    .feedback-modal {
+        transition: opacity 0.3s ease-in-out;
+    }
+</style>
+</head>
+<body class="text-gray-900">
+    <div class="container mx-auto px-4 py-16 sm:py-24">
+        <div class="relative text-center mb-16">
+             <a class="absolute left-0 top-4 inline-flex items-center text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-all duration-300 ease-in-out bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 hover:shadow-lg transform hover:-translate-y-0.5 group" href="{{ url_for('main.home_page') }}">
+                <svg class="w-5 h-5 mr-2 transform transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                Back to Dashboard
+            </a>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">Find the Perfect Plan</h1>
+            <p class="text-gray-600 mt-5 max-w-2xl mx-auto text-lg">
+                Purchase credits to unlock powerful features. Your free trial is always available.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
+            {% set plan_styles = {
+                'trial': {'header': 'text-slate-800', 'check': 'text-slate-500'},
+                'lite': {'header': 'text-blue-800', 'check': 'text-blue-500'},
+                'basic': {'header': 'text-purple-800', 'check': 'text-purple-500'},
+                'pro': {'header': 'text-pink-800', 'check': 'text-pink-500'},
+                'max': {'header': 'text-orange-800', 'check': 'text-orange-500'}
+            } %}
+
+            {% for plan_id, plan_details in plans.items() %}
+            <div class="bg-white rounded-2xl p-8 transition-all duration-300 ease-in-out border border-gray-200 shadow-sm flex flex-col justify-between hover:transform hover:-translate-y-2 hover:shadow-2xl hover:border-indigo-500
+                        {% if selected_plan_id == plan_id %}ring-4 ring-indigo-500 ring-offset-2 shadow-lg relative overflow-hidden active-plan-banner{% endif %}
+                        {% if plan_id == 'pro' or plan_id == 'max' %}border-2 border-indigo-500 shadow-lg{% endif %}">
+                <div>
+                    <div class="mb-6 pb-4 border-b border-gray-200">
+                        <h2 class="text-3xl font-bold {{ plan_styles[plan_id].header }}">{{ plan_details.name }}</h2>
+                        <p class="text-gray-500 mt-1">
+                            {% if plan_id == 'trial' %}Perfect for getting started{% endif %}
+                            {% if plan_id == 'lite' %}For personal projects{% endif %}
+                            {% if plan_id == 'basic' %}Ideal for small teams{% endif %}
+                            {% if plan_id == 'pro' %}For professional use{% endif %}
+                            {% if plan_id == 'max' %}For heavy usage{% endif %}
+                        </p>
+                    </div>
+                    <div class="mb-8">
+                        <p class="text-6xl font-extrabold text-gray-900">
+                            {% if plan_details.price == 0 %}Free{% else %}₹{{ "{:,}".format(plan_details.price) }}{% endif %}
+                        </p>
+                        <p class="text-lg font-normal text-gray-500">
+                            {% if plan_details.price > 0 %}One-Time Payment{% else %}/ month{% endif %}
+                        </p>
+                    </div>
+                    <ul class="space-y-4 text-gray-700 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-6 h-6 {{ plan_styles[plan_id].check }} mr-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            {{ "{:,}".format(plan_details.limit) }} characters
+                        </li>
+                        {% if plan_details.name != 'Free Trial' %}
+                        <li class="flex items-center">
+                           <svg class="w-6 h-6 {{ plan_styles[plan_id].check }} mr-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            Standard Voices
+                        </li>
+                        <li class="flex items-center">
+                           <svg class="w-6 h-6 {{ plan_styles[plan_id].check }} mr-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            Community Support
+                        </li>
+                        {% endif %}
+                    </ul>
+                    <div class="text-sm text-gray-600 bg-gray-100 p-4 rounded-lg mt-6">
+                        <p>Usage: {{ "{:,}".format(usage_dict.get(plan_id, 0)) }} chars</p>
+                        <p>Bill: ₹{{ "%.2f"|format(plan_bills.get(plan_id, 0.0)) }}</p>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    {% if selected_plan_id == plan_id %}
+                        <button class="w-full text-gray-500 font-semibold py-3 rounded-lg shadow-md bg-gray-200 cursor-not-allowed" disabled>
+                            Your Current Plan
+                        </button>
+                    {% else %}
+                        <button type="button" class="w-full text-white font-semibold py-3 rounded-lg shadow-md transition-all duration-300 ease-in-out bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 hover:shadow-lg transform hover:-translate-y-0.5"
+                                data-plan-id="{{ plan_id }}"
+                                data-plan-name="{{ plan_details.name }}"
+                                data-amount="{{ plan_details.price }}"
+                                onclick="razorpayOneTimePaymentHandler(this)">
+                            Purchase Credits
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="mt-20 max-w-4xl mx-auto bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-8 rounded-2xl shadow-xl text-center">
+            <h3 class="text-2xl font-semibold mb-2">Your Available Credits</h3>
+            <p class="text-6xl font-extrabold tracking-tight mb-3">{{ "{:,}".format(one_time_credits) }} <span class="text-4xl font-medium">Characters</span></p>
+            <p class="text-indigo-100 max-w-lg mx-auto">
+                These credits are used automatically when your current plan limit is reached or for paid features.
+            </p>
+        </div>
+    </div>
+
+    <div id="feedback-modal" class="feedback-modal fixed inset-0 bg-gray-900 bg-opacity-60 flex items-center justify-center z-50 hidden opacity-0">
+        <div id="modal-content" class="bg-white rounded-lg p-8 shadow-2xl text-center transform transition-all duration-300 scale-95">
+            <div id="spinner" class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+            <h2 id="modal-title" class="text-2xl font-bold mt-6">Processing Payment...</h2>
+            <p id="modal-message" class="text-gray-600 mt-2">Please do not close this window.</p>
+        </div>
+    </div>
+
+    <script>
+        const RAZORPAY_KEY_ID = "{{ razorpay_key_id }}";
+        const USER_NAME = "{{ user_name }}";
+        const USER_EMAIL = "{{ user_email }}";
+
+        const modal = document.getElementById('feedback-modal');
+        const modalContent = document.getElementById('modal-content');
+        const spinner = document.getElementById('spinner');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+
+        function showModal(title, message, showSpinner = true) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            spinner.style.display = showSpinner ? 'block' : 'none';
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function hideModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+        
+        function handlePaymentFailure(errorMessage) {
+            const defaultMessage = "The payment was not completed.";
+            const finalMessage = errorMessage || defaultMessage;
+            
+            const failureUrl = "{{ url_for('main.payment_failure_page') }}" + "?message=" + encodeURIComponent(finalMessage);
+            window.location.href = failureUrl;
+        }
+
+        function razorpayOneTimePaymentHandler(button) {
+            const planId = button.dataset.planId;
+            const planName = button.dataset.planName;
+            const amountInINR = parseFloat(button.dataset.amount);
+            const amountInPaise = amountInINR * 100;
+
+            showModal('Initializing Secure Payment...', 'Please wait while we prepare your transaction.');
+
+            fetch("{{ url_for('payment.create_order') }}", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ plan_id: planId, amount: amountInINR })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const options = {
+                        key: RAZORPAY_KEY_ID,
+                        amount: data.amount,
+                        currency: data.currency,
+                        name: "Pragyashal Credits",
+                        description: `Purchase Credits: ${planName} Plan`,
+                        image: "{{ url_for('static', filename='img/svaraflow-logo.png') }}",
+                        order_id: data.order_id,
+                        handler: function (response) {
+                            showModal('Verifying Payment...', 'This will only take a moment.');
+                            fetch("{{ url_for('payment.verify_payment') }}", {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    razorpay_payment_id: response.razorpay_payment_id,
+                                    razorpay_order_id: response.razorpay_order_id,
+                                    razorpay_signature: response.razorpay_signature,
+                                    plan_id: planId,
+                                    amount: amountInPaise
+                                })
+                            })
+                            .then(verifyResponse => verifyResponse.json())
+                            .then(verifyData => {
+                                if (verifyData.redirect_url) {
+                                    if(verifyData.success) {
+                                        showModal('Payment Successful!', 'Redirecting you now...', false);
+                                    }
+                                    setTimeout(() => {
+                                        window.location.href = verifyData.redirect_url;
+                                    }, 1500);
+                                } else {
+                                    handlePaymentFailure(verifyData.error || 'An unknown verification error occurred.');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error during payment verification fetch:', error);
+                                handlePaymentFailure('Could not communicate with the server.');
+                            });
+                        },
+                        prefill: { name: USER_NAME, email: USER_EMAIL },
+                        notes: { plan_id: planId, user_id: "{{ current_user.id }}" },
+                        theme: { color: "#4f46e5" },
+                        modal: {
+                            ondismiss: function() {
+                                handlePaymentFailure('You cancelled the payment process.');
+                            }
+                        }
+                    };
+                    
+                    const rzp = new Razorpay(options);
+
+                    rzp.on('payment.failed', function (response){
+                        console.error('Razorpay payment failed:', response);
+                        rzp.close();
+                        handlePaymentFailure(response.error.description);
+                    });
+
+                    hideModal();
+                    rzp.open();
+
+                } else {
+                    handlePaymentFailure(data.error || "Could not create order.");
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching order:', error);
+                handlePaymentFailure('An unexpected error occurred.');
+            });
+        }
+    </script>
+</body>
+</html>

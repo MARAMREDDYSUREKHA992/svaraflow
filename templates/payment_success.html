@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <style>
+        /* --- Root Variables for Consistent Styling (ElevenLabs Inspired for consistency) --- */
+        :root {
+            --primary-bg: #f0f2f5; 
+            --secondary-bg: #ffffff; 
+            --sidebar-bg: #f8f9fa; 
+            --border-color: #e0e0e0; 
+            --text-color: #333333; 
+            --text-light: #6c757d; 
+            --accent-blue: #007bff; 
+            --accent-purple: #6f42c4; 
+            --accent-green: #28a745; 
+            --shadow-sm: rgba(0, 0, 0, 0.05); 
+            --border-radius-lg: 16px; 
+            --border-radius-md: 10px;
+
+            /* Specific Button Colors for consistency where needed */
+            --button-blue: #007BFF;
+            --button-blue-dark: #0056B3;
+            --button-purple: #6a5acd;
+            --button-purple-dark: #524BE3;
+            --button-orange: #ff8c00;
+            --button-orange-dark: #e67e00;
+            --button-red: #f44336;
+            --button-green: #4CAF50;
+            --white: #ffffff;
+            --shadow-md: rgba(0, 0, 0, 0.12);
+        }
+
+        /* Dark Theme Variables */
+        body.dark-theme {
+            --primary-bg: #1e2025; 
+            --secondary-bg: #2d303a; 
+            --sidebar-bg: #272a30; 
+            --border-color: #3e424c; 
+            --text-color: #e0e0e0; 
+            --text-light: #adb5bd; 
+            --accent-blue: #559bff; 
+            --accent-purple: #8578ff; 
+            --accent-green: #66bb6a; 
+            --shadow-sm: rgba(0, 0, 0, 0.2); 
+            --shadow-md: rgba(0, 0, 0, 0.3);
+
+            --button-blue: #559bff;
+            --button-blue-dark: #337ab7;
+            --button-purple: #8578ff;
+            --button-purple-dark: #6c63e3;
+            --button-orange: #ff9800;
+            --button-orange-dark: #e68a00;
+            --button-red: #ef5350;
+            --button-green: #66bb6a;
+        }
+
+        /* payment_success.css & global body styles */
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: var(--primary-bg); /* Use primary-bg from root variables */
+            transition: background-color 0.3s ease;
+            color: var(--text-color); /* Global text color */
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            text-align: center;
+            border-radius: var(--border-radius-lg);
+            background-color: var(--secondary-bg); /* Use secondary-bg for card */
+            box-shadow: 0 10px 30px var(--shadow-md);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        h1 {
+            color: var(--accent-green); /* Use accent-green for success */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.1em;
+            color: var(--text-color); /* Use global text color */
+            margin: 10px 0;
+            transition: color 0.3s ease;
+        }
+        .details {
+            background-color: var(--sidebar-bg); /* Use sidebar-bg for details block */
+            padding: 15px;
+            border-radius: var(--border-radius-md);
+            margin-top: 20px;
+            border: 1px solid var(--border-color); /* Use border-color */
+            text-align: left;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .home-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: white;
+            background-color: var(--accent-blue); /* Use accent-blue for main button */
+            border: none;
+            border-radius: var(--border-radius-md);
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .home-button:hover {
+            background-color: var(--button-blue-dark); /* Darker blue on hover */
+            transform: translateY(-2px);
+        }   
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="success-h1">Payment Successful!</h1>
+        <p>Thank you for your purchase. Your plan has been upgraded.</p>
+        <div class="details">
+            <p><strong>Payment ID:</strong> {{ payment_id }}</p>
+            <p><strong>Order ID:</strong> {{ order_id }}</p>
+        </div>
+        <a href="{{ url_for('main.home_page') }}" class="home-button">Go to Dashboard</a>
+    </div>
+</body>
+</html>

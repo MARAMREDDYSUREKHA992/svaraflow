@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pragyashal - Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Root Variables for Consistent Styling (ElevenLabs Inspired) --- */
+        :root {
+            --primary-bg: #f0f2f5; /* Light grey background */
+            --secondary-bg: #ffffff; /* White for cards and main areas */
+            --sidebar-bg: #f8f9fa; /* Slightly off-white for sidebar */
+            --border-color: #e0e0e0; /* Light grey border */
+            --text-color: #333333; /* Dark grey text */
+            --text-light: #6c757d; /* Lighter grey text */
+            --accent-blue: #007bff; /* Primary blue accent */
+            --accent-purple: #6f42c4; /* Primary purple accent */
+            --accent-green: #28a745; /* Green for success/positive */
+            --shadow-sm: rgba(0, 0, 0, 0.05); /* Light shadow */
+            --border-radius: 12px; /* Rounded corners */
+        }
+
+        /* Dark Theme Variables */
+        body.dark-theme {
+            --primary-bg: #1e2025; /* Dark background */
+            --secondary-bg: #2d303a; /* Darker grey for cards */
+            --sidebar-bg: #272a30; /* Even darker grey for sidebar */
+            --border-color: #3e424c; /* Dark border */
+            --text-color: #e0e0e0; /* Light text */
+            --text-light: #adb5bd; /* Lighter text */
+            --accent-blue: #559bff; /* Brighter blue for dark theme */
+            --accent-purple: #8578ff; /* Brighter purple for dark theme */
+            --accent-green: #66bb6a; /* Brighter green for dark theme */
+            --shadow-sm: rgba(0, 0, 0, 0.2); /* Darker shadow */
+        }
+
+        /* Global Body Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Documentation Page Layout */
+        .documentation-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background-color: var(--secondary-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px var(--shadow-sm);
+        }
+
+        .documentation-container h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .documentation-container h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-purple);
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .documentation-container h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .documentation-container p, .documentation-container ul, .documentation-container li {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .documentation-container ul {
+            padding-left: 20px;
+            list-style: disc;
+        }
+
+        .code-block {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .api-table th, .api-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .api-table thead th {
+            background-color: var(--primary-bg);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        .api-table tbody tr:nth-child(odd) {
+            background-color: var(--primary-bg);
+        }
+        .api-table tbody tr:hover {
+            background-color: var(--border-color);
+        }
+
+        /* Highlight color for key terms in prose */
+        .highlight {
+            color: var(--accent-purple);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="{{ 'dark-theme' if session.get('theme') == 'dark' }}">
+    <div class="documentation-container">
+        <h1>Pragyashal Documentation</h1>
+        
+        <p>
+            Welcome to the Pragyashal documentation. This guide provides comprehensive information on how to use our platform's features, from the basic text-to-speech functionality to advanced API integrations.
+        </p>
+
+        <h2>API Reference 💻</h2>
+        <p>
+            Pragyashal offers a robust API for developers to integrate our text-to-speech and content generation services into their own applications. All API endpoints require a valid user session for authentication.
+        </p>
+
+        <h3>1. Text to Speech Synthesis API</h3>
+        <p>Endpoint: <code>/api/synthesize_audio</code></p>
+        <p>Method: <strong>POST</strong></p>
+        <p>This API converts a given text input into a high-definition audio file.</p>
+        <div class="api-table-wrapper">
+            <table class="api-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td>string</td>
+                        <td>Yes</td>
+                        <td>The text to be synthesized into speech.</td>
+                    </tr>
+                    <tr>
+                        <td><code>voice</code></td>
+                        <td>string</td>
+                        <td>Yes</td>
+                        <td>The name of the voice to use (e.g., "Kavya", "Harsha").</td>
+                    </tr>
+                    <tr>
+                        <td><code>language_code</code></td>
+                        <td>string</td>
+                        <td>Yes</td>
+                        <td>The language code for the voice (e.g., "en-US", "te-IN").</td>
+                    </tr>
+                    <tr>
+                        <td><code>speaking_rate</code></td>
+                        <td>float</td>
+                        <td>No</td>
+                        <td>The rate of speech, from 0.25 to 2.0. Default is 1.0.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <h4>Response Example (Success)</h4>
+        <div class="code-block">
+            {
+                "audio_content_base64": "JVBERi0xLjQKJdPr...",
+                "newCharsUsed": "150",
+                "newProRatedCost": "0.00"
+            }
+        </div>
+
+        <h3>2. Other Key Endpoints</h3>
+        <p>A list of other important API endpoints:</p>
+        <ul>
+            <li><code>/api/list_files</code> (POST): Retrieves a list of all files for the authenticated user.</li>
+            <li><code>/api/delete_file</code> (POST): Deletes a specified file from the user's storage.</li>
+            <li><code>/api/merge_audio_files</code> (POST): Combines multiple audio files into a single file.</li>
+        </ul>
+
+        <hr>
+
+        <h2>How-to Guides & Tutorials 📚</h2>
+        <h3>Creating Your First Audio File</h3>
+        <p>The <span class="highlight">Text to Speech</span> tool is your starting point. You can either type your text directly into the text box or upload a document to extract text from.</p>
+        <ul>
+            <li><strong>Step 1:</strong> Select your desired voice and language from the right sidebar.</li>
+            <li><strong>Step 2:</strong> Enter your text in the text area or use the upload area to select a file.</li>
+            <li><strong>Step 3:</strong> Click <span class="highlight">Synthesize Speech</span> to generate your audio. A player will appear below to preview the result.</li>
+        </ul>
+
+        <h3>Crafting a Multi-voice Podcast</h3>
+        <p>The <span class="highlight">Multi-voice</span> section is designed for dynamic content. You can assign different voices to different segments of your script.</p>
+        <ul>
+            <li><strong>Step 1:</strong> Click the <span class="highlight">Add Speaker</span> button to create a new segment.</li>
+            <li><strong>Step 2:</strong> Enter the script for that speaker and select their voice and language.</li>
+            <li><strong>Step 3:</strong> Repeat for each speaker in your conversation.</li>
+            <li><strong>Step 4:</strong> Click <span class="highlight">Generate Speech</span> to combine all segments into a single podcast episode.</li>
+        </ul>
+
+        <h3>Managing Your Files</h3>
+        <p>The <span class="highlight">Your Files</span> page provides a powerful file management system.</p>
+        <ul>
+            <li><strong>Search:</strong> Use the search bar to find files by their content or title.</li>
+            <li><strong>Filters:</strong> Use the filter buttons to quickly sort files by type, such as <span class="highlight">Merged Files</span> or <span class="highlight">Multi-voice</span>.</li>
+            <li><strong>Batch Actions:</strong> Select multiple files using the checkboxes to either <span class="highlight">Merge Selected</span> into one file or <span class="highlight">Delete Selected</span> files at once.</li>
+        </ul>
+
+        <hr>
+
+        <h2>Voices & Language Support 🗣️</h2>
+        <p>Pragyashal offers a diverse library of natural-sounding voices across multiple languages. Each voice is uniquely trained to provide a high-quality listening experience.</p>
+        <p><em>(In the final version, this section would include a comprehensive table or list of all voices with links to audio samples for each.)</em></p>
+
+        <hr>
+        
+        <h2>Pricing & Billing 💰</h2>
+        <p>Our pricing model is based on a flexible, credit-based system, which you can manage from the <span class="highlight">Manage Plan</span> page.</p>
+        <ul>
+            <li><strong>Usage Measurement:</strong> Your usage is measured by the number of characters processed during synthesis. This applies to both typed text and text extracted from documents.</li>
+            <li><strong>Credits:</strong> You purchase credits, and they are deducted from your balance with each synthesis request. This provides complete control over your spending.</li>
+        </ul>
+    </div>
+</body>
+</html>

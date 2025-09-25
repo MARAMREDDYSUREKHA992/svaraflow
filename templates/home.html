@@ -1,0 +1,3323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pragyashal - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Root Variables for Consistent Styling (ElevenLabs Inspired) --- */
+        /* --- Root Variables for Consistent Styling (ElevenLabs Inspired) --- */
+:root {
+    --primary-bg: #f0f2f5; /* Light grey background */
+    --secondary-bg: #ffffff; /* White for cards and main areas */
+    --sidebar-bg: #f8f9fa; /* Slightly off-white for sidebar */
+    --border-color: #e0e0e0; /* Light grey border */
+    --text-color: #333333; /* Dark grey text */
+    --text-light: #6c757d; /* Lighter grey text */
+    --accent-blue: #007bff; /* Primary blue accent */
+    --accent-purple: #6f42c4; /* Primary purple accent */
+    --accent-green: #28a745; /* Green for success/positive */
+    --shadow-sm: rgba(0, 0, 0, 0.05); /* Light shadow */
+    --border-radius: 12px; /* Rounded corners */
+    --card-hover-scale: 1.02; /* Slight scale on hover for cards */
+
+    /* Specific Button Colors from old style.css for consistency where needed */
+    --button-blue: #007BFF;
+    --button-blue-dark: #0056B3;
+    --button-purple: #6a5acd;
+    --button-purple-dark: #524BE3;
+    --button-orange: #ff8c00;
+    --button-orange-dark: #e67e00;
+    --button-red: #f44336;
+    --button-green: #4CAF50;
+    --white: #ffffff;
+
+    /* NEW: Sidebar specific colors */
+    --sidebar-gradient-start: #6f42c4; /* Darker purple */
+    --sidebar-gradient-end: #8e84ff;    /* Lighter purple */
+    --sidebar-text-color: #ffffff;
+    --sidebar-link-hover-bg: rgba(255, 255, 255, 0.15); /* Light hover for dark sidebar */
+    --sidebar-link-active-bg: rgba(0, 0, 0, 0.2); /* Darker active for dark sidebar */
+}
+
+/* Dark Theme Variables */
+body.dark-theme {
+    --primary-bg: #1e2025; /* Dark background */
+    --secondary-bg: #2d303a; /* Darker grey for cards */
+    --sidebar-bg: #272a30; /* Even darker grey for sidebar */
+    --border-color: #3e424c; /* Dark border */
+    --text-color: #e0e0e0; /* Light text */
+    --text-light: #adb5bd; /* Lighter text */
+    --accent-blue: #559bff; /* Brighter blue for dark theme */
+    --accent-purple: #8578ff; /* Brighter purple for dark theme */
+    --accent-green: #66bb6a; /* Brighter green for dark theme */
+    --shadow-sm: rgba(0, 0, 0, 0.2); /* Darker shadow */
+
+    --button-blue: #559bff;
+    --button-blue-dark: #337ab7;
+    --button-purple: #8578ff;
+    --button-purple-dark: #6c63e3;
+    --button-orange: #ff9800;
+    --button-orange-dark: #e68a00;
+    --button-red: #ef5350;
+    --button-green: #66bb6a;
+
+    /* NEW: Dark theme sidebar specific colors (can be same or adjusted) */
+    --sidebar-gradient-start: #1a202c; /* Even darker for dark theme sidebar */
+    --sidebar-gradient-end: #2d3748;    /* Darker grey for dark theme sidebar */
+    --sidebar-text-color: #e0e0e0; /* Light text on dark sidebar */
+    --sidebar-link-hover-bg: rgba(255, 255, 255, 0.08); /* Subtle light hover */
+    --sidebar-link-active-bg: rgba(0, 0, 0, 0.3); /* More pronounced active */
+}
+
+/* Global Body Styling */
+/* Global Body Styling */
+body, html {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Set height to 100% of the viewport */
+    width: 100%;
+    overflow: hidden; /* This is the key to prevent all scrolling */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Main Container */
+.container-fluid {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* Left Sidebar */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, var(--sidebar-gradient-start) 0%, var(--sidebar-gradient-end) 100%);
+    border-right: 1px solid var(--border-color);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px var(--shadow-sm);
+    flex-shrink: 0;
+    height: 100%; /* Make sidebar take full viewport height */
+    overflow-y: auto; /* Add scrolling to the sidebar content if needed */
+}
+
+/* Main Content Area - Shared for all sections */
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+    overflow-y: auto; /* Add scrolling to the main content area if it exceeds the viewport height */
+    height: 100%; /* Make main content take full viewport height */
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sidebar-text-color); /* Logo color from sidebar text color */
+    text-shadow: 0 0 5px rgba(255,255,255,0.3); /* Subtle glow for logo */
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: var(--border-radius);
+    color: var(--sidebar-text-color); /* Nav link text color from sidebar text color */
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s; /* Added transform for animation */
+}
+.nav-link i {
+    margin-right: 1rem;
+    width: 20px; /* Ensure icon alignment */
+    text-align: center;
+    color: var(--sidebar-text-color); /* Nav link icon color from sidebar text color */
+    transition: color 0.2s;
+}
+.nav-link:hover {
+    background-color: var(--sidebar-link-hover-bg); /* Lighter hover background */
+    color: var(--accent-blue); /* Accent color on hover */
+    transform: translateX(5px); /* Slide effect on hover */
+}
+.nav-link:hover i {
+    color: var(--accent-blue); /* Accent color for icon on hover */
+}
+.nav-link.active {
+    background-color: var(--sidebar-link-active-bg); /* Darker active background */
+    color: var(--white); /* White text for active link */
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Subtle shadow for active link */
+    border-left: 5px solid var(--accent-blue); /* Highlight active link with accent */
+    padding-left: calc(1rem - 5px); /* Adjust padding for border */
+}
+.nav-link.active i {
+    color: var(--white); /* White icon for active link */
+}
+.profile-section {
+    margin-top: auto; /* Push to bottom of sidebar */
+    border-top: 1px solid rgba(255,255,255,0.2); /* Lighter border for dark sidebar */
+    padding-top: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.profile-section:hover {
+    background-color: var(--sidebar-link-hover-bg); /* Use sidebar hover color */
+    border-radius: var(--border-radius);
+}
+.profile-section img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-blue); /* Accent border for profile pic */
+}
+.profile-section h4 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sidebar-text-color); /* Profile name color */
+}
+.profile-section p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7); /* Lighter text for email */
+}
+
+/* Main Content Area - Shared for all sections */
+.main-content {
+    flex-grow: 1;
+    padding: 2rem 2rem 4rem; /* Top, Right, Bottom, Left padding */
+    overflow-y: auto; /* Enable scrolling for content */
+    height: 100vh; /* Make main content take full viewport height */
+}
+.greeting {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+}
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+.feature-card {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none; /* Remove underline from links */
+    color: inherit; /* Inherit text color */
+    /* Enhanced shadow for depth */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.05);
+}
+.feature-card:hover {
+    transform: translateY(-5px) scale(var(--card-hover-scale)); /* Lift and slightly scale */
+    /* More pronounced shadow on hover */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1);
+}
+.feature-card-icon {
+    font-size: 2.5rem;
+    color: var(--accent-purple); /* Icon color */
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease; /* Smooth icon animation */
+}
+.feature-card:hover .feature-card-icon {
+    transform: translateY(-5px) rotate(5deg); /* Subtle icon movement on hover */
+}
+.feature-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Content Sections (e.g., "Latest from the Library") */
+.content-section {
+    background-color: var(--secondary-bg);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-sm);
+}
+.content-section h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    color: var(--text-color);
+}
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+.content-item {
+    background-color: var(--primary-bg);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    transition: background-color 0.2s, transform 0.2s; /* Added transform for hover */
+    color: var(--text-color);
+    display: flex; /* For better content alignment */
+    align-items: center;
+    gap: 1rem;
+}
+.content-item:hover {
+    background-color: var(--border-color);
+    transform: translateY(-3px); /* Subtle lift on hover */
+}
+.content-item p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+.content-item strong {
+    color: var(--accent-purple);
+}
+.content-item .item-icon { /* For play button or avatar */
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+    flex-shrink: 0;
+}
+
+/* Profile & Logout Modal */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000; /* High z-index to appear on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if content is too large */
+    background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: var(--secondary-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+.close-button:hover {
+    color: var(--text-color);
+    transform: rotate(90deg);
+}
+.modal-content h2 {
+    font-size: 1.8rem;
+    color: var(--accent-blue);
+    margin-bottom: 1.5rem;
+}
+.profile-details-section {
+    text-align: left;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--primary-bg);
+}
+.profile-details-section h3 {
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    color: var(--text-color);
+}
+.profile-details-section p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+.profile-details-section strong {
+    color: var(--accent-purple);
+}
+.logout-profile-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #dc3545; /* Red for logout */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.logout-profile-button:hover {
+    background-color: #c82333; /* Darker red on hover */
+    transform: translateY(-2px);
+}
+.logout-profile-button i {
+    font-size: 1.1em;
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 1.5rem;
+}
+.flash {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid transparent;
+}
+.flash.success { 
+    background-color: #d4edda; 
+    border-color: #c3e6cb; 
+    color: #155724; 
+}
+.flash.error { 
+    background-color: #f8d7da; 
+    border-color: #f5c6cb; 
+    color: #721c24; 
+}
+.flash.info { 
+    background-color: #d1ecf1; 
+    border-color: #bee5eb; 
+    color: #0c5460; 
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1rem;
+    }
+    .container-fluid {
+        flex-direction: column;
+    }
+    .main-content {
+        padding: 1.5rem;
+    }
+    .greeting {
+        font-size: 2rem;
+    }
+    .feature-grid, .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Specific Styles for Integrated Sections (from old home.css and script.js context) --- */
+.main-content-section {
+    display: none; /* Controlled by JS */
+    margin-top: 2rem;
+}
+#home-section {
+    display: block; /* Default active section */
+}
+.input-section {
+    background-color: var(--secondary-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    /* NEW: Multi-layered, soft shadow to match the image */
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1), 0px 10px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+textarea {
+    width: calc(100% - 22px);
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    font-size: 1em;
+    resize: vertical;
+    box-sizing: border-box;
+    flex-grow: 1;
+    min-height: 150px;
+    transition: all 0.2s ease;
+}
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+.char-counter {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+.char-counter.limit-exceeded {
+    color: var(--button-red);
+    font-weight: bold;
+}
+
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    background-color: var(--primary-bg);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+}
+.upload-area:hover {
+    background-color: var(--border-color);
+    border-color: var(--accent-blue);
+}
+.upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1em;
+    color: var(--text-color);
+}
+.upload-label i {
+    font-size: 1.2em;
+    color: var(--accent-purple);
+}
+.file-name-display {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+}
+.input-action-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+.action-button {
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.synthesize-button {
+    background-image: linear-gradient(to right, var(--button-blue), var(--button-blue-dark));
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    flex-grow: 1;
+}
+.synthesize-button:hover {
+    background-image: linear-gradient(to right, var(--button-blue-dark), #003d7a);
+    transform: translateY(-2px);
+}
+.generate-images-button {
+    background-image: linear-gradient(to right, var(--button-purple), var(--button-purple-dark));
+    box-shadow: 0 4px 10px rgba(106, 90, 205, 0.3);
+    flex-grow: 1;
+}
+.generate-images-button:hover {
+    background-image: linear-gradient(to right, var(--button-purple-dark), #524be3);
+    transform: translateY(-2px);
+}
+.download-button {
+    background-image: linear-gradient(to right, var(--button-green), #388e3c);
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+    width: auto;
+    flex-grow: 0;
+    padding: 0.75rem; /* Icon only */
+}
+.download-button:hover {
+    background-image: linear-gradient(to right, #388e3c, #2e7d32);
+    transform: translateY(-2px);
+}
+.audio-player-container {
+    width: 100%;
+    margin-top: 1rem;
+}
+.audio-player-container audio {
+    width: 100%;
+}
+.status-message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    text-align: center;
+    border: 1px solid transparent;
+    display: none;
+}
+.status-message.info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: #0c5460;
+}
+.status-message.success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+.status-message.error {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+/* File Explorer Section */
+#your-files-section .header-section {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#your-files-section h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--text-color);
+}
+.search-bar-container {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+}
+#fileSearchInput {
+    flex-grow: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95em;
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    transition: all 0.2s ease;
+}
+#fileSearchInput:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+#fileSearchButton {
+    padding: 0.75rem 1rem;
+    font-size: 0.95em;
+    background-image: linear-gradient(to right, var(--button-blue), var(--button-blue-dark));
+    color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    display: flex; /* For icon alignment */
+    align-items: center;
+    gap: 5px;
+}
+#fileSearchButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+#fileSearchButton:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+#fileList, #searchResultsList {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+.file-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px var(--shadow-sm);
+}
+.file-item span {
+    flex-grow: 1;
+    font-size: 1em;
+    color: var(--text-color);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.file-item button {
+    background-image: linear-gradient(to right, var(--button-blue), var(--button-blue-dark));
+    color: var(--white);
+    border: none;
+    padding: 0.5rem; /* Square button for icon */
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-left: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; /* Fixed size for consistency */
+    height: 36px; /* Fixed size for consistency */
+}
+.file-item button i {
+    font-size: 1.1em;
+    line-height: 1;
+}
+.file-item .play-audio-button,
+.file-item .pause-audio-button {
+    background-image: linear-gradient(to right, var(--button-green), #388e3c);
+}
+.file-item .play-audio-button:hover,
+.file-item .pause-audio-button:hover {
+    background-image: linear-gradient(to right, #388e3c, #2e7d32);
+    transform: translateY(-1px);
+}
+.file-item .play-audio-button:active,
+.file-item .pause-audio-button:active {
+    transform: translateY(0);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+}
+.file-item .file-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.file-item button:hover {
+    background-image: linear-gradient(to right, var(--button-blue-dark), #003d7a);
+    transform: translateY(-1px);
+}
+.file-item button:active {
+    transform: translateY(0);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+}
+.file-item .danger-button {
+    background-image: linear-gradient(to right, #FF0000, #CC0000);
+}
+.file-item .danger-button:hover {
+    background-image: linear-gradient(to right, #CC0000, #990000);
+}
+.file-item .file-select-checkbox {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-purple); /* Custom checkbox color */
+}
+.action-buttons-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.action-buttons-group .generate-button {
+    padding: 10px 15px; /* Smaller padding for these buttons */
+    font-size: 0.9em;
+    flex-grow: 0;
+    width: auto;
+}
+
+/* Multi-speaker Podcast Section Styling */
+.multispeaker-container {
+    background-color: var(--secondary-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-sm);
+}
+.multispeaker-container h1 {
+    color: var(--text-color);
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.speaker-segment {
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    background-color: var(--primary-bg);
+    box-shadow: 0 1px 5px var(--shadow-sm);
+    overflow: hidden; /* For collapse transition */
+}
+/* NEW: Speaker segment header for collapse/expand */
+.speaker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer; /* Indicate clickable */
+}
+.speaker-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--text-color);
+}
+.speaker-header .speaker-name-input { /* Input for naming speaker */
+    background-color: transparent;
+    border: none;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--text-color);
+    padding: 0;
+    margin: 0;
+    outline: none;
+    width: 150px; /* Adjust as needed */
+}
+.speaker-header .speaker-name-input:focus {
+    border-bottom: 1px solid var(--accent-blue);
+}
+.speaker-header .speaker-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+.speaker-header button { /* Buttons in speaker header */
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1em;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: color 0.2s, transform 0.2s;
+}
+.speaker-header button:hover {
+    color: var(--accent-blue);
+    transform: scale(1.1);
+}
+.speaker-header .remove-speaker:hover {
+    color: var(--button-red);
+}
+.speaker-header .toggle-details i {
+    transition: transform 0.3s ease;
+}
+.speaker-header .toggle-details.collapsed i {
+    transform: rotate(-90deg); /* Rotate icon when collapsed */
+}
+
+/* NEW: Collapsible details content */
+.speaker-details-content {
+    max-height: 500px; /* Max height for transition */
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 1;
+    overflow: hidden; /* Hide overflow during collapse */
+}
+.speaker-details-content.collapsed {
+    max-height: 0;
+    opacity: 0;
+}
+
+.speaker-segment label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.speaker-segment textarea {
+    width: calc(100% - 20px); /* Adjust for padding */
+    min-height: 80px;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 0.5rem; /* Reduced margin */
+    resize: vertical;
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+}
+/* NEW: Character count per speaker */
+.speaker-char-counter {
+    font-size: 0.85em;
+    color: var(--text-light);
+    text-align: right;
+    margin-bottom: 1rem;
+}
+.speaker-char-counter.limit-exceeded {
+    color: var(--button-red);
+}
+
+.speaker-segment select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+.speaker-segment select:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+/* NEW: Two-column layout for language/voice */
+.speaker-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+@media (max-width: 500px) { /* Stack on smaller screens */
+    .speaker-controls-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.button-group {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+.add-speaker-button, .generate-speech-button, .remove-speaker {
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+}
+.add-speaker-button {
+    background-color: var(--accent-green);
+    color: white;
+}
+.add-speaker-button:hover {
+    background-color: #218838;
+}
+.remove-speaker {
+    background-color: var(--button-red);
+    color: white;
+}
+.remove-speaker:hover {
+    background-color: #c82333;
+}
+.generate-speech-button {
+    background-color: var(--accent-blue);
+    color: white;
+}
+.generate-speech-button:hover {
+    background-color: #0056b3;
+}
+.loading-indicator {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-style: italic;
+    color: var(--text-light);
+    font-weight: 600;
+}
+.audio-player-multispeaker {
+    margin-top: 2rem;
+    text-align: center;
+    display: none;
+}
+.audio-player-multispeaker audio {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 1rem;
+}
+.audio-player-multispeaker a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--text-light);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+.audio-player-multispeaker a:hover {
+    background-color: #5a6268;
+}
+.error-message-multispeaker {
+    color: var(--button-red);
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: bold;
+    display: none;
+}
+
+/* Right Sidebar Settings */
+.sidebar-right {
+    width: 280px;
+    background-color: var(--sidebar-bg);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border-color);
+    overflow-y: auto; /* Scroll sidebar content if it overflows */
+    flex-shrink: 0;
+    box-shadow: -2px 0 10px var(--shadow-sm);
+    height: 100vh; /* Make sidebar take full viewport height */
+    
+    /* Initially hidden, controlled by JS */
+    display: none; /* NEW: Hide by default */
+}
+.theme-toggle-icon-wrapper {
+    text-align: right;
+    margin-bottom: 1.5rem;
+}
+.theme-toggle-icon {
+    font-size: 1.8em;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 5px;
+}
+.theme-toggle-icon:hover {
+    color: var(--accent-blue);
+    transform: scale(1.1);
+}
+.settings-section h3 {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+.setting-item {
+    margin-bottom: 1.5rem;
+}
+.setting-item label {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+.select-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    font-size: 1em;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+select:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+.select-wrapper::after {
+    content: '\f078'; /* Font Awesome chevron-down */
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+    font-size: 0.8em;
+}
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--secondary-bg);
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+input[type="range"] {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 5px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+input[type="range"]:hover {
+    opacity: 1;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+.slider-min, .slider-max {
+    font-size: 0.9em;
+    color: var(--text-light);
+    width: 40px;
+    text-align: center;
+}
+.current-speech-rate-display {
+    text-align: center;
+    margin-top: 0.5rem;
+    font-size: 0.95em;
+    color: var(--text-light);
+    font-weight: 500;
+}
+.current-speech-rate-display #currentSpeakingRateValue {
+    font-weight: bold;
+    color: var(--accent-purple);
+    font-size: 1.1em;
+}
+
+/* --- Sample Media Section Styles --- */
+#sample-media-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+.audio-output-section h2 {
+    color: var(--text-color);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+.audio-players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+.media-player-card {
+    background-color: var(--secondary-bg);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: inset 0 2px 5px var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* These are the key lines for background image behavior */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--card-image-placeholder-bg, #333); /* Fallback color */
+}
+
+
+.media-player-card {
+    position: relative; /* This is crucial for positioning the child element */
+    overflow: hidden;
+    background-color: var(--secondary-bg);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: inset 0 2px 5px var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.play-sample-button {
+    position: absolute; /* Take the button out of normal flow */
+    top: 50%;          /* Move the top edge of the button to the vertical center */
+    left: 50%;         /* Move the left edge of the button to the horizontal center */
+    transform: translate(-50%, -50%); /* Adjust the button's position by half its own size to perfectly center it */
+    z-index: 10;       /* Ensure the button is on top of the image */
+    
+    /* Style the button itself */
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.play-sample-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+.voice-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-size: 0.9em;
+}
+.clickable-voice-name {
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.2s ease;
+}
+.clickable-voice-name:hover {
+    color: var(--accent-purple);
+    text-decoration: underline;
+}
+.sample-audio-player {
+    width: 100%;
+    margin-top: 10px;
+    display: none;
+}
+.filter-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+.filter-button {
+    padding: 0.5rem 1rem;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.filter-button:hover:not(.active) {
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+.filter-button.active {
+    background-color: var(--accent-purple);
+    color: var(--white);
+    border-color: var(--accent-purple);
+    box-shadow: 0 2px 5px rgba(111, 66, 196, 0.3);
+}
+
+.file-item .file-tag {
+    font-size: 0.8em;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    color: white;
+    margin-right: 1rem;
+}
+.file-tag.merged {
+    background-color: #6a5acd; /* Purple */
+}
+.file-tag.multispeaker {
+    background-color: #007bff; /* Blue */
+}
+.file-tag.hd-voice {
+    background-color: #28a745; /* Green */
+}
+/* New CSS for the horizontal layout of settings */
+/* New CSS for the horizontal control layout */
+.controls-horizontal {
+    display: flex;
+    justify-content: space-between; /* Distributes space evenly */
+    align-items: flex-end; /* Aligns items to the bottom */
+    gap: 1rem; /* Space between items */
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--secondary-bg);
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+}
+
+.control-group {
+    flex: 1; /* Each group takes up an equal amount of space */
+    min-width: 150px; /* Ensures controls don't get too small */
+    display: flex;
+    flex-direction: column;
+}
+
+.control-group-rate {
+    flex: 1.5; /* The slider takes up more space */
+    min-width: 250px;
+}
+
+.control-label {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.controls-horizontal select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    font-size: 1em;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.controls-horizontal select:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+
+.controls-horizontal input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 5px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+
+.controls-horizontal input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+
+.controls-horizontal input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(111, 66, 196, 0.4);
+}
+
+.rate-value-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rate-display {
+    text-align: center;
+    font-size: 0.95em;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+.rate-display #currentSpeakingRateValue {
+    font-weight: bold;
+    color: var(--accent-purple);
+    font-size: 1.1em;
+}
+
+/* Media query for smaller screens to stack controls vertically */
+@media (max-width: 768px) {
+    .controls-horizontal {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+}
+/* Style for the audio controls container below the voice name */
+.audio-card-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px; /* Space between the voice name and the controls */
+    gap: 10px; /* Space between the play and pause buttons */
+}
+
+/* Base style for both play and pause buttons */
+.play-sample-button,
+.pause-sample-button {
+    background-color: #6f42c4; /* A solid background color */
+    color: white;
+    border: none;
+    border-radius: 8px; /* Rounded corners for a modern look */
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    /* This ensures the icon and text (if any) are centered */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hover effect */
+.play-sample-button:hover,
+.pause-sample-button:hover {
+    background-color: #8e84ff; /* A lighter purple on hover */
+}
+.play-overlay-button,
+.pause-overlay-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    background-color: transparent; /* No background color */
+    color: white;
+    border: none;
+    width: auto;
+    height: auto;
+    font-size: 48px; /* Large, clear icon */
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+
+.play-overlay-button:hover,
+.pause-overlay-button:hover {
+    color: #ffcc00; /* Example hover color */
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
+}
+
+/* If you want a slight shadow or glow for the icon itself, you can add: */
+.play-overlay-button i,
+.pause-overlay-button i {
+    text-shadow: 0px 0px 8px rgba(0, 0, 0, 0.7); /* Adds a subtle shadow to the icon */
+}
+/* Add this new style for the generating image card */
+.image-generation-status-card {
+    background-color: var(--primary-bg); /* Lighter background than the main card */
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin: 15px auto; /* Center it within the parent .image-card */
+    width: 80%; /* Adjust width as needed */
+    max-width: 250px; /* Max width for a neat appearance */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.04); /* Subtle inner shadow */
+    min-height: 150px; /* Give it some height */
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dark theme specific for this new card */
+body.dark-theme .image-generation-status-card {
+    background-color: var(--sidebar-bg); /* Use sidebar background for contrast */
+    border-color: var(--border-color);
+    box-shadow: inset 0 1px 3px rgba(255,255,255,0.05);
+}
+
+/* Adjustments for existing spinner/status text to fit in the new card */
+.image-generation-status-card .loading-spinner {
+    margin: 0 0 10px 0; /* Adjust margin to fit well within the new card */
+}
+
+.image-generation-status-card .status-text {
+    margin: 0; /* Remove default margin */
+    font-size: 0.95em;
+    font-weight: 500;
+}
+</style>
+</head>
+<body class="{{ 'dark-theme' if session.get('theme') == 'dark' }}">
+    <div class="container-fluid">
+        <aside class="sidebar">
+            <div class="logo">Pragyashal</div>
+            <nav>
+                <a href="#" class="nav-link" data-functionality="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="nav-link" data-functionality="hd-voice-generation">
+                    <i class="fas fa-volume-up"></i> Text to Speech
+                </a>
+                <a href="#" class="nav-link" data-functionality="multispeaker-podcast">
+                    <i class="fas fa-podcast"></i> Multi-voice
+                </a>
+                <a href="#" class="nav-link" data-functionality="your-files">
+                    <i class="fas fa-folder"></i> Your Files
+                </a>
+                <a href="#" class="nav-link" data-functionality="show-sample-audios"> {# Added Sample Audios link #}
+                    <i class="fas fa-play-circle"></i> Sample Audios
+                </a>
+                <a href="{{ url_for('main.select_plan_page') }}" class="nav-link" data-functionality="manage-plan">
+                    <i class="fas fa-dollar-sign"></i> Manage Plan
+                </a>
+                <a href="{{ url_for('main.documentation_page') }}" class="nav-link" data-functionality="view-documentation">
+                    <i class="fas fa-book"></i> Documentation
+                </a>
+            </nav>
+            <div class="profile-section" id="profileTrigger">
+                <img src="{{ user_info.profile_pic_url or 'https://placehold.co/50x50/cccccc/333333?text=👤' }}" alt="Profile Picture">
+                <h4>{{ user_info.display_name }}</h4>
+                <p>{{ user_info.email }}</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="flash-messages">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+            
+            <section id="home-section" class="main-content-section">
+                <h1 class="greeting">Good morning, {{ user_info.display_name }}!</h1>
+
+                <div class="feature-grid">
+                    <a href="#" class="feature-card" data-functionality="hd-voice-generation">
+                        <i class="fas fa-volume-up feature-card-icon"></i>
+                        <div class="feature-card-title">Text to Speech</div>
+                    </a>
+                    <a href="#" class="feature-card" data-functionality="multispeaker-podcast">
+                        <i class="fas fa-podcast feature-card-icon"></i>
+                        <div class="feature-card-title">Multi-voice</div>
+                    </a>
+                    <a href="#" class="feature-card" data-functionality="your-files">
+                        <i class="fas fa-folder feature-card-icon"></i>
+                        <div class="feature-card-title">Your Files</div>
+                    </a>
+                    <a href="#" class="feature-card" data-functionality="show-sample-audios"> {# Added Sample Audios card #}
+                        <i class="fas fa-play-circle feature-card-icon"></i>
+                        <div class="feature-card-title">Sample Audios</div>
+                    </a>
+                    <a href="#" class="feature-card" data-functionality="custom-voice-generation">
+                        <i class="fas fa-microphone-alt feature-card-icon"></i>
+                        <div class="feature-card-title">Voice Cloning</div>
+                    </a>
+                    <a href="#" class="feature-card" data-functionality="upcoming-features">
+                        <i class="fas fa-fire feature-card-icon"></i>
+                        <div class="feature-card-title">Upcoming</div>
+                    </a>
+                </div>
+
+                <div class="content-section">
+                    <h2>Latest from the Library</h2>
+                    <div class="content-grid">
+                        <div class="content-item">
+                            <p><strong>Voice:</strong> Kavya</p>
+                            <p><strong>Description:</strong> A calm and expressive voice for professional use.</p>
+                        </div>
+                        <div class="content-item">
+                            <p><strong>Voice:</strong> Ramya</p>
+                            <p><strong>Description:</strong> A deep, grounded voice with a calm presence.</p>
+                        </div>
+                        <div class="content-item">
+                            <p><strong>Voice:</strong> Harsha</p>
+                            <p><strong>Description:</strong> A confident and smooth voice for presentations.</p>
+                        </div>
+                        <div class="content-item">
+                            <p><strong>Voice:</strong> Prasanthi</p>
+                            <p><strong>Description:</strong> A firm and clear voice suitable for narration.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>Manage your account</h2>
+                    <div class="content-grid">
+                        <a href="{{ url_for('main.select_plan_page') }}" class="feature-card">
+                            <i class="fas fa-dollar-sign feature-card-icon"></i>
+                            <div class="feature-card-title">Manage Plan & Billing</div>
+                        </a>
+                        <a href="#" class="feature-card" data-functionality="view-documentation">
+                            <i class="fas fa-book feature-card-icon"></i>
+                            <div class="feature-card-title">View Documentation</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hd-voice-generation-section" class="main-content-section">
+    <div class="input-section">
+    <label for="textInput">Text to Speak:</label>
+<textarea id="textInput" rows="5" placeholder="Enter text here..."></textarea>
+<div id="charCounter" class="char-counter" style="margin-bottom: 1rem;">You can enter up to 10,000 more characters.</div>
+
+<div class="controls-horizontal">
+    <div class="control-group">
+        <label for="voiceParam" class="control-label">Voice:</label>
+        <select id="voiceParam">
+            <option value="Aoede">Kavya</option><option value="Puck">Kaasi</option><option value="Charon">Harsha</option><option value="Kore">Prasanthi</option><option value="Fenrir">Shyam</option><option value="Leda">Ramya</option><option value="Orus">Rakesh</option><option value="Zephyr">Chamundeswari</option><option value="Achird">Ravi</option><option value="Algenib">Sudharshan</option><option value="Algieba">Surendra</option><option value="Alnilam">Vamsi</option><option value="Autonoe">Surekha</option><option value="Callirrhoe">Harshitha</option><option value="Despina">Amrutha</option><option value="Enceladus">Amruth</option><option value="Erinome">Mithra</option><option value="Gacrux">Sandhya</option><option value="Iapetus">Chand</option><option value="Laomedeia">Vaishnavi</option><option value="Pulcherrima">Yugendra</option><option value="Rasalgethi">Vasu</option><option value="Sadachbia">Aman</option><option value="Sadaltager">Gangadhar</option><option value="Schedar">Venky</option><option value="Sulafat">Meena</option><option value="Umbriel">Sri ram</option><option value="Vindemiatrix">Kalyani</option><option value="Zubenelgenubi">Geetha</option><option value="Achernar">Swetha</option>
+        </select>
+    </div>
+    <div class="control-group">
+        <label for="languageCode" class="control-label">Language:</label>
+        <select id="languageCode">
+            <option value="en-US">English (US)</option><option value="en-GB">English (GB)</option><option value="en-AU">English (AU)</option><option value="en-IN">English (IN)</option><option value="te-IN">Telugu (India)</option><option value="hi-IN">Hindi (India)</option><option value="de-DE">German</option><option value="fr-FR">French</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="es-US">Spanish (US)</option><option value="pt-BR">Portuguese (Brazil)</option><option value="ar-XA">Arabic (Generic)</option><option value="id-ID">Indonesian</option><option value="it-IT">Italian</option><option value="tr-TR">Turkish</option><option value="vi-VN">Vietnamese</option><option value="bn-IN">Bengali (India)</option><option value="gu-IN">Gujarati (India)</option><option value="kn-IN">Kannada (India)</option><option value="ml-IN">Malayalam (India)</option><option value="mr-IN">Marathi (India)</option><option value="ta-IN">Tamil (India)</option><option value="nl-BE">Dutch (Belgium)</option><option value="nl-NL">Dutch (Netherlands)</option><option value="cmn-CN">Mandarin Chinese (China)</option><option value="pl-PL">Polish</option><option value="ru-RU">Russian</option><option value="sw-KE">Swahili (Kenya)</option><option value="th-TH">Thai (Thailand)</option><option value="uk-UA">Ukrainian</option><option value="ur-IN">Urdu (India)</option>
+        </select>
+    </div>
+    <div class="control-group control-group-rate">
+        <label for="speakingRate" class="control-label">Speech Rate:</label>
+        <div class="rate-value-container">
+            <input type="range" id="speakingRate" value="1.0" min="0.25" max="2.0" step="0.01">
+            <span id="currentSpeakingRateValue" class="rate-display">1.00x</span>
+        </div>
+    </div>
+</div>
+    <label for="directFileUploadInput" style="margin-top: 1rem;">Upload File for Synthesis:</label>
+    <div class="upload-area" id="directFileUploadArea">
+        <input type="file" id="directFileUploadInput" accept=".txt,.pdf,.docx" style="display: none;">
+        <label for="directFileUploadInput" class="upload-label">
+            <i class="fas fa-cloud-upload-alt"></i> Click to upload or drag and drop
+        </label>
+        <span id="directFileNameDisplay" class="file-name-display">No file chosen</span>
+    </div>
+
+    <div class="input-action-row">
+        <button id="synthesizeButton" class="action-button synthesize-button">
+            <i class="fas fa-microphone-alt"></i> Synthesize Speech
+        </button>
+        <button id="generateImagesButton" class="action-button generate-images-button">
+            <i class="fas fa-image"></i> Generate Images
+        </button>
+        <button id="downloadGeneratedAudio" class="action-button download-button">
+            <i class="fas fa-download"></i>
+        </button>
+    </div>
+    <div class="audio-player-container">
+        <audio id="audioPlayer" controls style="width: 100%;">
+            <source src="" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <div id="statusMessage" class="status-message"></div>
+</div>
+        
+       
+</section>
+
+            <section id="your-files-section" class="main-content-section">
+                <div class="header-section file-header">
+                    <h2>Your Files</h2>
+                    <div class="action-buttons-group">
+                        <button id="mergeSelectedAudiosButton" class="action-button synthesize-button" style="display:none;">
+                            <i class="fas fa-compress-alt"></i> Merge Selected
+                        </button>
+                        <button id="deleteSelectedAudiosButton" class="action-button danger-button" style="display:none;">
+                            <i class="fas fa-trash"></i> Delete Selected
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-button active" data-filter="all">All Files</button>
+                    <button class="filter-button" data-filter="merged">Merged Files</button>
+                    <button class="filter-button" data-filter="multispeaker">Multi-voice</button>
+                    <button class="filter-button" data-filter="hd-voice">HD Voice</button>
+                </div>
+                <div class="search-bar-container">
+                    <input type="text" id="fileSearchInput" placeholder="Search your files by content...">
+                    <button id="fileSearchButton" class="action-button synthesize-button"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <ul id="fileList">
+                    <li>Loading your files...</li>
+                </ul>
+                <ul id="searchResultsList" style="display:none;">
+                    {# Search results will appear here #}
+                </ul>
+            </section>
+
+            <section id="multispeaker-podcast-section" class="main-content-section">
+                <div class="multispeaker-container">
+                    <h1>Create Multi-Voice Audio</h1>
+                    <div class="speaker-segments-wrapper"> {# Wrapper for scrollable segments #}
+                        <div id="speaker-segments-container">
+                            {# Speaker segments will be dynamically added here by JS #}
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="add-speaker" class="add-speaker-button">Add Speaker</button>
+                        <button id="generate-speech" class="generate-speech-button">Generate Speech</button>
+                    </div>
+                    <div id="loading-indicator" class="loading-indicator" style="display: none;">
+                        Generating speech... please wait.
+                    </div>
+                    <div id="error-message" class="error-message-multispeaker" style="display: none;"></div>
+                    <div id="multispeaker-audio-player-container" class="audio-player-multispeaker">
+                        <h2>Generated Audio:</h2>
+                        <audio controls src=""></audio>
+                        <a id="multispeaker-download-link" href="#" download="multi_voice_output.mp3">Download Audio</a>
+                    </div>
+                </div>
+            </section>
+
+<section id="show-sample-audios-section" class="main-content-section">
+    <div class="audio-output-section">
+        {% for category in sample_audios_structured %}
+            <h2>{{ category.heading }}</h2>
+            <div class="audio-players-grid">
+                {% for sample in category.samples %}
+                    <div class="media-player-card">
+                        <div class="image-container" style="background-image: url('{{ sample.image_url }}');">
+                            <button class="play-overlay-button" title="Play Sample"><i class="fas fa-play"></i></button>
+                            <button class="pause-overlay-button" title="Pause Sample" style="display:none;"><i class="fas fa-pause"></i></button>
+                        </div>
+                        <span class="voice-name">{{ sample.name }}</span>
+                        <audio class="sample-audio-player" src="{{ sample.audio_url }}" preload="none" style="display:none;"></audio>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+            <section id="custom-voice-generation-section" class="main-content-section">
+                <div class="content-section">
+                    <h2>Custom Voice Generation (Coming Soon)</h2>
+                    <p>This section will allow you to train and use your own custom voice models.</p>
+                </div>
+            </section>
+            <section id="upcoming-features-section" class="main-content-section">
+                <div class="content-section">
+                    <h2>Upcoming Features (Coming Soon)</h2>
+                    <p>Stay tuned for exciting new features like real-time audio editing, advanced voice effects, and more!</p>
+                </div>
+            </section>
+            <section id="view-documentation-section" class="main-content-section">
+                <div class="content-section">
+                    <h2>View Documentation (Coming Soon)</h2>
+                    <p>Detailed guides and API references will be available here.</p>
+                </div>
+            </section>
+            
+            <div id="profileModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-button" id="closeProfileModal">&times;</span>
+                    <h2>Your Profile & Billing</h2>
+                    <div class="profile-details-section">
+                        <h3>Account Information</h3>
+                        <p><strong>Name:</strong> {{ user_info.display_name }}</p>
+                        <p><strong>Email:</strong> {{ user_info.email }}</p>
+                    </div>
+                    <a href="#" id="logoutButton" class="logout-profile-button">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+            
+            <div id="shareModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-button" id="closeShareModal">&times;</span>
+                    <h2>Share File</h2>
+                    <p>Public link for: <strong id="shareFileName"></strong></p>
+                    <div class="input-group">
+                        <input type="text" id="publicLinkInput" readonly value="Loading..." style="width: calc(100% - 80px); padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 10px;">
+                        <button id="copyLinkButton" style="padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Copy</button>
+                    </div>
+                    <p class="status-message" id="shareStatusMessage" style="display:none;"></p>
+                </div>
+            </div>
+
+            <div id="confirmDeleteModal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <span class="close-button" id="closeConfirmDeleteModal">&times;</span>
+                    <h2>Confirm Deletion</h2>
+                    <p>Are you sure you want to delete <strong id="deleteFileName">this file</strong>? This action cannot be undone.</p>
+                    <div class="action-buttons-group" style="justify-content: center; margin-top: 1.5rem;">
+                        <button id="cancelDeleteButton" class="action-button danger-button">Cancel</button>
+                        <button id="confirmDeleteButton" class="action-button synthesize-button">Delete</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</main>
+<div class="tts-controls-horizontal">
+    <div class="select-wrapper">
+        <label for="voiceParam">Voice:</label>
+        <select id="voiceParam">
+            <option value="Aoede">Kavya</option><option value="Puck">Kaasi</option><option value="Charon">Harsha</option><option value="Kore">Prasanthi</option><option value="Fenrir">Shyam</option><option value="Leda">Ramya</option><option value="Orus">Rakesh</option><option value="Zephyr">Chamundeswari</option><option value="Achird">Ravi</option><option value="Algenib">Sudharshan</option><option value="Algieba">Surendra</option><option value="Alnilam">Vamsi</option><option value="Autonoe">Surekha</option><option value="Callirrhoe">Harshitha</option><option value="Despina">Amrutha</option><option value="Enceladus">Amruth</option><option value="Erinome">Mithra</option><option value="Gacrux">Sandhya</option><option value="Iapetus">Chand</option><option value="Laomedeia">Vaishnavi</option><option value="Pulcherrima">Yugendra</option><option value="Rasalgethi">Vasu</option><option value="Sadachbia">Aman</option><option value="Sadaltager">Gangadhar</option><option value="Schedar">Venky</option><option value="Sulafat">Meena</option><option value="Umbriel">Sri ram</option><option value="Vindemiatrix">Kalyani</option><option value="Zubenelgenubi">Geetha</option><option value="Achernar">Swetha</option>
+        </select>
+    </div>
+    <div class="select-wrapper">
+        <label for="languageCode">Language:</label>
+        <select id="languageCode">
+            <option value="en-US">English (US)</option><option value="en-GB">English (GB)</option><option value="en-AU">English (AU)</option><option value="en-IN">English (IN)</option><option value="te-IN">Telugu (India)</option><option value="hi-IN">Hindi (India)</option><option value="de-DE">German</option><option value="fr-FR">French</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="es-US">Spanish (US)</option><option value="pt-BR">Portuguese (Brazil)</option><option value="ar-XA">Arabic (Generic)</option><option value="id-ID">Indonesian</option><option value="it-IT">Italian</option><option value="tr-TR">Turkish</option><option value="vi-VN">Vietnamese</option><option value="bn-IN">Bengali (India)</option><option value="gu-IN">Gujarati (India)</option><option value="kn-IN">Kannada (India)</option><option value="ml-IN">Malayalam (India)</option><option value="mr-IN">Marathi (India)</option><option value="ta-IN">Tamil (India)</option><option value="nl-BE">Dutch (Belgium)</option><option value="nl-NL">Dutch (Netherlands)</option><option value="cmn-CN">Mandarin Chinese (China)</option><option value="pl-PL">Polish</option><option value="ru-RU">Russian</option><option value="sw-KE">Swahili (Kenya)</option><option value="th-TH">Thai (Thailand)</option><option value="uk-UA">Ukrainian</option><option value="ur-IN">Urdu (India)</option>
+        </select>
+    </div>
+    <div class="setting-item">
+        <label for="speakingRate">Speech Rate</label>
+        <div class="slider-container">
+            <span class="slider-min">0.25x</span>
+            <input type="range" id="speakingRate" value="1.0" min="0.25" max="2.0" step="0.01">
+            <span class="slider-max">2.0x</span>
+        </div>
+        <div class="current-speech-rate-display">Current: <span id="currentSpeakingRateValue">1.00x</span></div>
+    </div>
+</div>
+<aside class="sidebar-right" id="rightSidebar"> 
+    <div class="settings-section">
+        <div class="theme-toggle-icon-wrapper">
+            <i id="themeToggleIcon" class="fas fa-moon theme-toggle-icon"></i>
+        </div>
+        <h3>Settings</h3>
+        <div class="select-group">
+            <div class="select-wrapper">
+                <label for="voiceParam">Select Voice</label>
+                <select id="voiceParam">
+                    <option value="Aoede">Kavya</option><option value="Puck">Kaasi</option><option value="Charon">Harsha</option><option value="Kore">Prasanthi</option><option value="Fenrir">Shyam</option><option value="Leda">Ramya</option><option value="Orus">Rakesh</option><option value="Zephyr">Chamundeswari</option><option value="Achird">Ravi</option><option value="Algenib">Sudharshan</option><option value="Algieba">Surendra</option><option value="Alnilam">Vamsi</option><option value="Autonoe">Surekha</option><option value="Callirrhoe">Harshitha</option><option value="Despina">Amrutha</option><option value="Enceladus">Amruth</option><option value="Erinome">Mithra</option><option value="Gacrux">Sandhya</option><option value="Iapetus">Chand</option><option value="Laomedeia">Vaishnavi</option><option value="Pulcherrima">Yugendra</option><option value="Rasalgethi">Vasu</option><option value="Sadachbia">Aman</option><option value="Sadaltager">Gangadhar</option><option value="Schedar">Venky</option><option value="Sulafat">Meena</option><option value="Umbriel">Sri ram</option><option value="Vindemiatrix">Kalyani</option><option value="Zubenelgenubi">Geetha</option><option value="Achernar">Swetha</option>
+                </select>
+            </div>
+            <div class="select-wrapper">
+                <label for="languageCode">Select Language</label>
+                <select id="languageCode">
+                    <option value="en-US">English (US)</option><option value="en-GB">English (GB)</option><option value="en-AU">English (AU)</option><option value="en-IN">English (IN)</option><option value="te-IN">Telugu (India)</option><option value="hi-IN">Hindi (India)</option><option value="de-DE">German</option><option value="fr-FR">French</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="es-US">Spanish (US)</option><option value="pt-BR">Portuguese (Brazil)</option><option value="ar-XA">Arabic (Generic)</option><option value="id-ID">Indonesian</option><option value="it-IT">Italian</option><option value="tr-TR">Turkish</option><option value="vi-VN">Vietnamese</option><option value="bn-IN">Bengali (India)</option><option value="gu-IN">Gujarati (India)</option><option value="kn-IN">Kannada (India)</option><option value="ml-IN">Malayalam (India)</option><option value="mr-IN">Marathi (India)</option><option value="ta-IN">Tamil (India)</option><option value="nl-BE">Dutch (Belgium)</option><option value="nl-NL">Dutch (Netherlands)</option><option value="cmn-CN">Mandarin Chinese (China)</option><option value="pl-PL">Polish</option><option value="ru-RU">Russian</option><option value="sw-KE">Swahili (Kenya)</option><option value="th-TH">Thai (Thailand)</option><option value="uk-UA">Ukrainian</option><option value="ur-IN">Urdu (India)</option>
+                </select>
+            </div>
+        </div>
+        <div class="setting-item">
+            <label for="speakingRate">Speech Rate</label>
+            <div class="slider-container">
+                <span class="slider-min">0.25x</span>
+                <input type="range" id="speakingRate" value="1.0" min="0.25" max="2.0" step="0.01">
+                <span class="slider-max">2.0x</span>
+            </div>
+            <div class="current-speech-rate-display">Current: <span id="currentSpeakingRateValue">1.00x</span></div>
+        </div>
+    </div>
+</aside>
+
+<script>
+    // --- Configuration ---
+    const GOOGLE_CLIENT_ID = '32681899180-k5v1830i0ufvspph8kv2p67n0q0hjob8.apps.googleusercontent.com';
+
+    const CLOUD_FUNCTION_ENDPOINTS = {
+        synthesizeAudio: 'synthesize_audio',
+        synthesizeGCSFile: 'synthesize_gcs_file',
+        extractText: 'extract_text_from_file',
+        listFiles: 'list_files',
+        uploadFile: 'upload_file',
+        deleteFile: 'delete_file',
+        generatePublicUrl: 'generate_public_url',
+        vertexSearch: 'search',
+        mergeAudioFiles: 'merge_audio_files',
+        generateImages: 'image/generate',
+        multispeakerVoices: 'multispeaker/voices',
+        multispeakerSynthesize: 'multispeaker/synthesize'
+    };
+
+    const GCS_BUCKET_NAME = 'svaraflow-audio-output';
+
+    const commonLanguageDisplayNames = {
+        "en-US": "English (US)", "en-GB": "English (GB)", "en-AU": "English (AU)", "te-IN": "Telugu (India)",
+        "hi-IN": "Hindi (India)", "de-DE": "German", "fr-FR": "French", "ja-JP": "Japanese",
+        "ko-KR": "Korean", "es-US": "Spanish (US)", "pt-BR": "Portuguese (Brazil)", "ar-XA": "Arabic (Generic)",
+        "id-ID": "Indonesian", "it-IT": "Italian", "tr-TR": "Turkish", "vi-VN": "Vietnamese",
+        "bn-IN": "Bengali (India)", "gu-IN": "Gujarati (India)", "kn-IN": "Kannada (India)",
+        "ml-IN": "Malayalam (India)", "mr-IN": "Marathi (India)", "ta-IN": "Tamil (India)",
+        "nl-BE": "Dutch (Belgium)", "nl-NL": "Dutch (Netherlands)", "cmn-CN": "Mandarin Chinese (China)",
+        "pl-PL": "Polish", "ru-RU": "Russian", "sw-KE": "Swahili (Kenya)", "th-TH": "Thai (Thailand)",
+        "uk-UA": "Ukrainian", "ur-IN": "Urdu (India)", "en-IN": "English (India)"
+    };
+
+    // --- Global Variables (Simulated from Flask context) ---
+    let currentUser = {
+        id: "{{ user_info.user_id }}",
+        username: "{{ user_info.username }}",
+        display_name: "{{ user_info.display_name }}",
+        email: "{{ user_info.email }}",
+        profile_pic_url: "{{ user_info.profile_pic_url }}"
+    };
+    // Check if user info is placeholder text from template and adjust
+    if (currentUser.id === 'None') {
+        currentUser = null;
+    }
+
+    let initialPlanLimit = parseInt("{{ plan_limit | tojson }}");
+    let initialCharactersUsed = parseInt("{{ characters_used | tojson }}");
+    let remainingChars = isNaN(initialPlanLimit) || isNaN(initialCharactersUsed) ? 0 : initialPlanLimit - initialCharactersUsed;
+
+    let fileToDelete = null;
+    let fileToShare = null;
+    let lastGeneratedAudioBlob = null;
+    let lastGeneratedAudioUrl = null;
+    let selectedFiles = new Set(); // Stores full GCS paths of selected files
+    let availableMultiSpeakerVoices = [];
+    let multiSpeakerCount = 0;
+    let multiSpeakerInitialized = false;
+    let allUserFiles = []; // NEW: Cache all files from GCS
+
+    // --- DOM Elements ---
+    const textInput = document.getElementById('textInput');
+    const charCounter = document.getElementById('charCounter');
+    const directFileUploadInput = document.getElementById('directFileUploadInput');
+    const directFileNameDisplay = document.getElementById('directFileNameDisplay');
+    const synthesizeButton = document.getElementById('synthesizeButton');
+    const generateImagesButton = document.getElementById('generateImagesButton');
+    const downloadGeneratedAudio = document.getElementById('downloadGeneratedAudio');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const statusMessageDiv = document.getElementById('statusMessage');
+
+    const voiceParamSelect = document.getElementById('voiceParam');
+    const languageCodeSelect = document.getElementById('languageCode');
+    const speakingRateInput = document.getElementById('speakingRate');
+    const currentSpeakingRateValue = document.getElementById('currentSpeakingRateValue');
+const themeToggleIcon = document.getElementById('themeToggleIcon');
+    const fileSearchInput = document.getElementById('fileSearchInput');
+    const fileSearchButton = document.getElementById('fileSearchButton');
+    const fileList = document.getElementById('fileList');
+    const searchResultsList = document.getElementById('searchResultsList');
+    const deleteSelectedAudiosButton = document.getElementById('deleteSelectedAudiosButton');
+    const mergeSelectedAudiosButton = document.getElementById('mergeSelectedAudiosButton');
+
+    const profileModal = document.getElementById('profileModal');
+    const closeProfileModalButton = document.getElementById('closeProfileModal');
+    const logoutButtonRef = document.getElementById('logoutButton');
+    const profileTrigger = document.getElementById('profileTrigger');
+    const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+    const closeConfirmDeleteModalButton = document.getElementById('closeConfirmDeleteModal');
+    const deleteFileNameSpan = document.getElementById('deleteFileName');
+    const confirmDeleteButton = document.getElementById('confirmDeleteButton');
+    const cancelDeleteButton = document.getElementById('cancelDeleteButton');
+
+    const shareModal = document.getElementById('shareModal');
+    const closeShareModalButton = document.getElementById('closeShareModal');
+    const shareFileNameSpan = document.getElementById('shareFileName');
+    const publicLinkInput = document.getElementById('publicLinkInput');
+    const copyLinkButton = document.getElementById('copyLinkButton');
+
+
+    let speakerSegmentsContainer = null;
+    let addSpeakerButton = null;
+    let generateSpeechButton = null;
+    let multiSpeakerLoadingIndicator = null;
+    let multiSpeakerErrorMessageDiv = null;
+    let multiSpeakerAudioPlayerContainer = null;
+    let multiSpeakerAudioPlayer = null;
+    let multiSpeakerDownloadLink = null;
+
+    // NEW: Reference to the right sidebar
+    const rightSidebar = document.getElementById('rightSidebar');
+
+
+    // --- UI Section Visibility Control ---
+    function showSection(functionality) {
+        // Hide all main content sections
+        document.querySelectorAll('.main-content-section').forEach(section => {
+            section.style.display = 'none';
+        });
+        // Remove active class from all nav links
+        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+
+        // Show the target section
+        const targetSection = document.getElementById(functionality + '-section');
+        if (targetSection) {
+            targetSection.style.display = 'block';
+            const correspondingNavLink = document.querySelector(`.nav-link[data-functionality="${functionality}"]`);
+            if (correspondingNavLink) {
+                correspondingNavLink.classList.add('active');
+            }
+        } else if (functionality === 'home') {
+            document.getElementById('home-section').style.display = 'block';
+            document.querySelector('.nav-link[data-functionality="home"]').classList.add('active');
+        } else {
+            displayStatusMessage("Functionality not found or coming soon.", 'info');
+            console.warn("Section for functionality " + functionality + " not found.");
+        }
+
+        // NEW: Control right sidebar visibility based on functionality
+        const rightSidebar = document.getElementById('rightSidebar');
+
+        // Special handling for sections that need initialization
+        if (functionality === 'your-files') {
+            displayStatusMessage('Loading your files...', 'info');
+            fetchFiles();
+        } else if (functionality === 'multispeaker-podcast' && !multiSpeakerInitialized) {
+            initializeMultiSpeakerTTS();
+            multiSpeakerInitialized = true;
+        } else if (functionality === 'show-sample-audios') { 
+            // No specific JS initialization needed beyond showing the section
+        }
+    }
+
+
+    // --- Backend API Interaction Helper ---
+    async function callBackendApi(endpointName, method = 'GET', payload = null, isFormData = false, customContentType = 'application/json') {
+        let url = `/api/${endpointName}`;
+        const headers = { 'X-Requested-With': 'XMLHttpRequest' };
+
+        let body = null;
+        if (isFormData) {
+            body = payload;
+        } else if (payload) {
+            body = JSON.stringify(payload);
+            headers['Content-Type'] = customContentType;
+        }
+
+        const options = { method, headers, body };
+
+        const isAuthEndpoint = endpointName.startsWith('auth/') || ['login_email', 'google_login', 'check_login'].includes(endpointName);
+        if (!isAuthEndpoint && (!currentUser || !currentUser.username || currentUser.username === 'None')) { // Check for 'None' as string
+            displayStatusMessage("You must be logged in to perform this action.", 'error');
+            console.error("Authentication required for API call.");
+            return null;
+        }
+
+        try {
+            const response = await fetch(url, options);
+            let responseData = null;
+            const contentTypeHeader = response.headers.get('content-type');
+
+            if (response.redirected) {
+                console.warn(`Redirect detected for ${endpointName}. Redirecting to: ${response.url}`);
+                window.location.replace(response.url);
+                return null;
+            }
+
+            if (contentTypeHeader && contentTypeHeader.includes('application/json')) {
+                try {
+                    responseData = await response.json();
+                } catch (jsonError) {
+                    console.warn(`Failed to parse response as JSON for ${endpointName}. Reading as text.`, jsonError);
+                    responseData = { success: false, error: await response.text(), status: response.status };
+                }
+            } else {
+                responseData = { success: false, error: await response.text(), status: response.status };
+            }
+
+            if (!response.ok) {
+                let errorMessage = `Status: ${response.status}`;
+                if (responseData && responseData.error) {
+                    errorMessage += ` - ${responseData.error}`;
+                } else if (typeof responseData === 'object' && responseData !== null && responseData.message) {
+                    errorMessage += ` - ${responseData.message}`;
+                } else if (typeof responseData.error === 'string' && responseData.error.length > 0) {
+                    errorMessage += ` - ${responseData.error.substring(0, 100)}...`;
+                } else {
+                    errorMessage += ` - Unknown server error.`;
+                }
+                displayStatusMessage(`Error from server for "${endpointName}": ${errorMessage}`, 'error');
+                console.error(`Backend API call failed for "${endpointName}":`, responseData || response.statusText);
+                return null;
+            }
+
+            return responseData;
+
+        } catch (error) {
+            const errorMessage = `A network error occurred while calling "${endpointName}". Please check your internet connection or try again. Error: ${error.message}`;
+            displayStatusMessage(errorMessage, 'error');
+            console.error(`Network error calling "${endpointName}":`, error);
+            return null;
+        }
+    }
+
+
+    // --- User Feedback / Status Message Functions ---
+    function displayStatusMessage(message, type = 'info') {
+        if (!statusMessageDiv) {
+            console.warn("statusMessageDiv not found. Cannot display status message:", message);
+            return;
+        }
+        statusMessageDiv.textContent = message;
+        statusMessageDiv.className = 'status-message';
+        statusMessageDiv.classList.add(type);
+        statusMessageDiv.style.display = 'block';
+
+        if (type !== 'error') {
+            setTimeout(() => {
+                statusMessageDiv.style.display = 'none';
+            }, 5000);
+        }
+    }
+
+    function displayFlashedMessages(messages) {
+        const flashMessagesContainer = document.querySelector('.flash-messages');
+        if (!flashMessagesContainer || !messages || messages.length === 0) return;
+
+        flashMessagesContainer.innerHTML = '';
+        messages.forEach(msg => {
+            const div = document.createElement('div');
+            div.className = `flash ${msg.category}`;
+            div.innerHTML = msg.message;
+            flashMessagesContainer.appendChild(div);
+        });
+        flashMessagesContainer.style.display = 'block';
+
+        messages.forEach(msg => {
+            if (msg.category !== 'error') {
+                setTimeout(() => {
+                    const messageElement = flashMessagesContainer.querySelector(`.flash.${msg.category}`);
+                    if (messageElement) {
+                        messageElement.remove();
+                    }
+                    if (flashMessagesContainer.children.length === 0) {
+                        flashMessagesContainer.style.display = 'none';
+                    }
+                }, 7000);
+            }
+        });
+    }
+
+    // --- Billing / Usage Functions ---
+    function updateCharCounter() {
+        if (!textInput || !charCounter || !synthesizeButton) return;
+        const currentLength = textInput.value.length;
+        const charsLeft = remainingChars - currentLength;
+
+        if (charsLeft < 0) {
+            charCounter.textContent = `Exceeded limit by ${Math.abs(charsLeft).toLocaleString()} characters.`;
+            charCounter.classList.add('limit-exceeded');
+            synthesizeButton.disabled = true;
+            if (generateImagesButton) generateImagesButton.disabled = true;
+        } else {
+            charCounter.textContent = `You can enter up to ${charsLeft.toLocaleString()} more characters.`;
+            charCounter.classList.remove('limit-exceeded');
+            synthesizeButton.disabled = false;
+            if (generateImagesButton) generateImagesButton.disabled = false;
+        }
+    }
+
+    function updateUsageDashboard(newCharsUsed) { // Removed newProRatedCost as it's not directly displayed here
+        initialCharactersUsed = parseInt(newCharsUsed);
+        if (initialPlanLimit !== 0) {
+            remainingChars = initialPlanLimit - initialCharactersUsed;
+            updateCharCounter(); 
+        }
+    }
+
+
+    // --- File Management Functions (List, Delete, Share, MERGE) ---
+    function showConfirmDeleteModal(fileName) {
+        if (!confirmDeleteModal || !deleteFileNameSpan) {
+            if (confirm(`Are you sure you want to delete ${fileName.split('/').pop()}? This action cannot be undone.`)) {
+                handleSingleDelete(fileName);
+            }
+            return;
+        }
+
+        fileToDelete = fileName;
+        deleteFileNameSpan.textContent = fileName.split('/').pop();
+        confirmDeleteModal.style.display = 'flex';
+    }
+
+    async function handleSingleDelete(fileName) {
+        if (!currentUser || !currentUser.username || currentUser.username === 'None') {
+            displayStatusMessage("Please sign in before deleting files.", 'error');
+            return;
+        }
+        const payload = { fileName: fileName, userId: currentUser.username };
+        const response = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.deleteFile, 'POST', payload);
+        if (response && response.message) {
+            displayStatusMessage(response.message, 'success');
+            fetchFiles(); // Refresh file list
+            if (confirmDeleteModal) confirmDeleteModal.style.display = 'none';
+            fileToDelete = null;
+        } else if (response && response.error) {
+            displayStatusMessage(`Failed to delete file: ${response.error}`, 'error');
+        } else {
+            displayStatusMessage("Failed to delete file with unknown error.", 'error');
+        }
+    }
+
+    function showShareModal(fileName) {
+        if (!shareModal || !shareFileNameSpan || !publicLinkInput) {
+            displayStatusMessage("Share modal elements not found.", 'error');
+            return;
+        }
+
+        fileToShare = fileName;
+        shareFileNameSpan.textContent = fileName.split('/').pop();
+        publicLinkInput.value = 'Loading public link...';
+        shareModal.style.display = 'flex';
+        generateAndDisplayPublicUrl(fileName);
+    }
+
+    async function generateAndDisplayPublicUrl(fileName) {
+        if (!currentUser || !currentUser.username || currentUser.username === 'None') {
+            displayStatusMessage("Please sign in before sharing files.", 'error');
+            if (document.getElementById('publicLinkInput')) document.getElementById('publicLinkInput').value = 'Sign in required.';
+            return;
+        }
+        if (!GCS_BUCKET_NAME || GCS_BUCKET_NAME.includes('your-chirp-tts-bucket')) {
+            displayStatusMessage("GCS_BUCKET_NAME is not properly configured. Cannot generate public URLs.", 'error');
+            if (document.getElementById('publicLinkInput')) document.getElementById('publicLinkInput').value = 'Configuration error.';
+            return;
+        }
+        const payload = { fileName: fileName, userId: currentUser.username };
+        const response = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.generatePublicUrl, 'POST', payload);
+        if (response && response.publicUrl) {
+            document.getElementById('publicLinkInput').value = response.publicUrl;
+            displayStatusMessage("Public link generated successfully!", 'success');
+        } else {
+            if (document.getElementById('publicLinkInput')) document.getElementById('publicLinkInput').value = 'Failed to generate link. Check console/backend logs.';
+            console.error("Signed URL generation failed. Backend response:", response);
+            displayStatusMessage("Failed to generate share link.", 'error');
+        }
+    }
+
+    // --- NEW: Search function now filters the local allUserFiles array ---
+    function performSearch(query) {
+        if (!fileList || !searchResultsList) return;
+        
+        const filteredFiles = allUserFiles.filter(file => {
+            const fileNameLower = file.name.toLowerCase();
+            const queryLower = query.toLowerCase();
+            return fileNameLower.includes(queryLower) || (file.description && file.description.toLowerCase().includes(queryLower));
+        });
+
+        if (query.trim() === '') {
+             // If query is empty, show the regular file list based on the current filter
+             fileList.style.display = 'block';
+             searchResultsList.style.display = 'none';
+             const activeFilterButton = document.querySelector('.filter-button.active');
+             const filterCategory = activeFilterButton ? activeFilterButton.dataset.filter : 'all';
+             displayFilteredFiles(filterCategory);
+        } else {
+            // Otherwise, show search results
+            fileList.style.display = 'none';
+            searchResultsList.style.display = 'block';
+            displayFiles(filteredFiles, 'searchResultsList');
+        }
+    }
+
+
+    // --- NEW: Function to fetch all files initially ---
+    async function fetchFiles() {
+        if (!fileList) return;
+
+        fileList.innerHTML = '<li>Loading your files...</li>';
+        searchResultsList.style.display = 'none';
+        fileList.style.display = 'block';
+
+        if (!currentUser || !currentUser.username || currentUser.username === 'None') {
+            fileList.innerHTML = '<li>Please sign in to view your files.</li>';
+            return;
+        }
+
+        try {
+            const response = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.listFiles, 'POST', { userId: currentUser.id });
+            if (response && response.files && Array.isArray(response.files)) {
+                allUserFiles = response.files; // Store all files in the global variable
+                displayFilteredFiles('all'); // Display all files by default
+            } else {
+                console.warn("List Files API returned unexpected format or no files:", response);
+                fileList.innerHTML = '<li>No files found or an error occurred while loading files.</li>';
+            }
+        } catch (error) {
+            console.error("Error fetching files:", error);
+            fileList.innerHTML = '<li>An error occurred while fetching your files. Please try again.</li>';
+        }
+    }
+
+    // --- NEW: Function to display files based on a filter category ---
+    function displayFilteredFiles(filterCategory) {
+        let filteredList = [];
+        if (filterCategory === 'all') {
+            filteredList = allUserFiles;
+        } else {
+            filteredList = allUserFiles.filter(file => {
+                const fileNameLower = file.name.toLowerCase();
+                if (filterCategory === 'merged') {
+                    return fileNameLower.includes('merged_audio');
+                }
+                if (filterCategory === 'multispeaker') {
+                    return fileNameLower.includes('multispeaker');
+                }
+                if (filterCategory === 'hd-voice') {
+                    return fileNameLower.includes('synthesized') && !fileNameLower.includes('multispeaker') && !fileNameLower.includes('merged');
+                }
+                return false;
+            });
+        }
+        displayFiles(filteredList, 'fileList');
+    }
+
+    // --- Updated function to display files in a specified list (fileList or searchResultsList) ---
+    function displayFiles(files, listId = 'fileList') {
+        const listElement = document.getElementById(listId);
+        if (!listElement) return;
+
+        listElement.innerHTML = '';
+        selectedFiles.clear();
+        updateDeleteMergeButtonsVisibility();
+
+        if (files.length === 0) {
+            listElement.innerHTML = '<li>No files found in this category.</li>';
+            return;
+        }
+        
+        files.forEach(file => {
+            const listItem = document.createElement('li');
+            listItem.className = 'file-item';
+            listItem.dataset.fileName = file.path;
+
+            listItem.innerHTML = `
+                <input type="checkbox" class="file-select-checkbox" data-file-path="${file.path}">
+                <span><i class="fas fa-file-audio me-2"></i> ${file.name.split('/').pop()}</span>
+                <div class="file-actions">
+                    <button class="play-audio-button" data-file-path="${file.path}" title="Play Audio">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="pause-audio-button" style="display:none;" data-file-path="${file.path}" title="Pause Audio">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                    <button class="share-button" data-file-path="${file.path}" title="Share File"><i class="fas fa-share-alt"></i></button>
+                    <button class="delete-button danger-button" data-file-path="${file.path}" title="Delete File"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            `;
+            listElement.appendChild(listItem);
+        });
+    }
+
+    function updateDeleteMergeButtonsVisibility() {
+        if (deleteSelectedAudiosButton) {
+            deleteSelectedAudiosButton.style.display = selectedFiles.size > 0 ? 'flex' : 'none';
+        }
+        if (mergeSelectedAudiosButton) {
+            mergeSelectedAudiosButton.style.display = selectedFiles.size >= 2 ? 'flex' : 'none';
+        }
+    }
+
+    async function handleDeleteSelectedAudios() {
+        if (selectedFiles.size === 0) {
+            displayStatusMessage("No audios selected for deletion.", "info");
+            return;
+        }
+        if (!confirm(`Are you sure you want to delete ${selectedFiles.size} selected audio(s)? This action cannot be undone.`)) {
+            return;
+        }
+
+        displayStatusMessage(`Deleting ${selectedFiles.size} audio(s)...`, "info");
+        const filesArray = Array.from(selectedFiles);
+        const payload = { fileName: filesArray, userId: currentUser.username };
+        const response = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.deleteFile, 'POST', payload);
+
+        if (response && response.results) {
+            let successfulDeletions = 0;
+            let failedDeletions = 0;
+            response.results.forEach(result => {
+                if (result.success) successfulDeletions++;
+                else {
+                    failedDeletions++;
+                    console.error(`Failed to delete ${result.file}:`, result.error);
+                }
+            });
+            if (successfulDeletions > 0) displayStatusMessage(`Successfully deleted ${successfulDeletions} audio(s).`, "success");
+            if (failedDeletions > 0) displayStatusMessage(`Failed to delete ${failedDeletions} audio(s). Check console for details.`, "error");
+        } else {
+            displayStatusMessage(`Deletion request processed, but received an unexpected response. Refreshing files.`, "info");
+            console.error("Unexpected response for multi-delete:", response);
+        }
+        fetchFiles();
+        selectedFiles.clear();
+        updateDeleteMergeButtonsVisibility();
+    }
+
+    async function handleMergeSelectedAudios() {
+        if (selectedFiles.size < 2) {
+            displayStatusMessage("Please select at least two audios to merge.", "info");
+            return;
+        }
+        if (!confirm(`Are you sure you want to merge ${selectedFiles.size} selected audio(s)? They will be combined in the order selected.`)) {
+            return;
+        }
+        displayStatusMessage(`Merging ${selectedFiles.size} audio(s)... This may take a moment.`, "info");
+        const filesToMergeArray = Array.from(selectedFiles);
+        const payload = { fileNames: filesToMergeArray, userId: currentUser.username };
+        try {
+            const responseData = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.mergeAudioFiles, 'POST', payload);
+            if (responseData && responseData.success && responseData.merged_audio_url) {
+                const a = document.createElement('a');
+                a.href = responseData.merged_audio_url;
+                const timestamp = new Date().toISOString().replace(/[:.-]/g, '');
+                a.download = `merged_audio_${timestamp}.mp3`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                displayStatusMessage(`Audios merged successfully! Merged file saved to your files.`, "success");
+                fetchFiles();
+                selectedFiles.clear();
+                updateDeleteMergeButtonsVisibility();
+            } else {
+                displayStatusMessage(`Failed to merge audios: ${responseData ? responseData.error : 'Unknown error.'}`, "error");
+                console.error("Merge audios failed:", responseData);
+            }
+        } catch (error) {
+            console.error("Error during audio merge:", error);
+            displayStatusMessage(`Network error during audio merge: ${error.message}`, "error");
+        }
+    }
+
+    // --- Chirp TTS Synthesis Functions ---
+    async function synthesizeAudio(text) {
+        if (!statusMessageDiv || !audioPlayer || !voiceParamSelect || !languageCodeSelect || !speakingRateInput) return;
+        audioPlayer.style.display = 'none';
+        audioPlayer.src = '';
+        lastGeneratedAudioBlob = null;
+        lastGeneratedAudioUrl = null;
+        statusMessageDiv.style.display = 'none';
+        statusMessageDiv.classList.remove('error', 'success', 'info');
+
+        if (!text.trim()) {
+            displayStatusMessage('Please enter some text to synthesize.', 'error');
+            return;
+        }
+        const speakingRate = parseFloat(speakingRateInput.value);
+        if (isNaN(speakingRate) || speakingRate < 0.25 || speakingRate > 2.0) {
+            displayStatusMessage('Speaking rate must be between 0.25 and 2.0.', 'error');
+            return;
+        }
+
+        displayStatusMessage('Synthesizing... Please wait.', 'info');
+        const payload = {
+            text,
+            voice: voiceParamSelect.value,
+            language_code: languageCodeSelect.value,
+            speaking_rate: speakingRate
+        };
+        const responseData = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.synthesizeAudio, 'POST', payload);
+
+        if (responseData && responseData.audio_content_base64) {
+            lastGeneratedAudioBlob = await (await fetch(`data:audio/mpeg;base64,${responseData.audio_content_base64}`)).blob();
+            lastGeneratedAudioUrl = URL.createObjectURL(lastGeneratedAudioBlob);
+            audioPlayer.src = lastGeneratedAudioUrl;
+            audioPlayer.load();
+            audioPlayer.play();
+            audioPlayer.style.display = 'block';
+            displayStatusMessage('Speech synthesized successfully!', 'success');
+            updateUsageDashboard(responseData.newCharsUsed);
+        } else {
+            audioPlayer.style.display = 'none';
+        }
+    }
+
+    async function synthesizeAudioFromDirectUpload(file) {
+        if (!statusMessageDiv || !audioPlayer || !voiceParamSelect || !languageCodeSelect || !speakingRateInput) return;
+        audioPlayer.style.display = 'none';
+        audioPlayer.src = '';
+        lastGeneratedAudioBlob = null;
+        lastGeneratedAudioUrl = null;
+        statusMessageDiv.style.display = 'none';
+        statusMessageDiv.classList.remove('error', 'success', 'info');
+
+        if (!file) {
+            displayStatusMessage('Please select a file to synthesize.', 'error');
+            return;
+        }
+        const allowedExtensions = ['.txt', '.pdf', '.doc', '.docx'];
+        const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+        if (!allowedExtensions.includes(fileExtension)) {
+            displayStatusMessage('Unsupported file type. Please upload a .txt, .pdf, .doc, or .docx file.', 'error');
+            return;
+        }
+
+        const speakingRate = parseFloat(speakingRateInput.value);
+        if (isNaN(speakingRate) || speakingRate < 0.25 || speakingRate > 2.0) {
+            displayStatusMessage('Speaking rate must be between 0.25 and 2.0.', 'error');
+            return;
+        }
+
+        displayStatusMessage(`Synthesizing direct upload '${file.name}'... Please wait.`, 'info');
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('voice', voiceParamSelect.value);
+        formData.append('language_code', languageCodeSelect.value);
+        formData.append('speaking_rate', speakingRate);
+
+        const extractResponse = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.extractText, 'POST', formData, true);
+
+        if (extractResponse && extractResponse.success && extractResponse.extracted_text) {
+            const textToSynthesize = extractResponse.extracted_text;
+            const synthesizePayload = {
+                text: textToSynthesize,
+                voice: voiceParamSelect.value,
+                language_code: languageCodeSelect.value,
+                speaking_rate: speakingRate
+            };
+            const audioResponse = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.synthesizeAudio, 'POST', synthesizePayload);
+
+            if (audioResponse && audioResponse.audio_content_base64) {
+                lastGeneratedAudioBlob = await (await fetch(`data:audio/mpeg;base64,${audioResponse.audio_content_base64}`)).blob();
+                lastGeneratedAudioUrl = URL.createObjectURL(lastGeneratedAudioBlob);
+                audioPlayer.src = lastGeneratedAudioUrl;
+                audioPlayer.load();
+                audioPlayer.play();
+                audioPlayer.style.display = 'block';
+                displayStatusMessage(`Speech synthesized successfully for '${file.name}'!`, 'success');
+                updateUsageDashboard(audioResponse.newCharsUsed);
+            } else {
+                audioPlayer.style.display = 'none';
+                displayStatusMessage(audioResponse ? audioResponse.error : `Failed to synthesize audio from extracted text.`, 'error');
+            }
+        } else {
+            audioPlayer.style.display = 'none';
+            displayStatusMessage(extractResponse ? extractResponse.error : `Failed to extract text from '${file.name}'.`, 'error');
+        }
+    }
+
+    // --- Save/Download Generated Audio Functions ---
+    async function saveLastGeneratedAudioToGCS() {
+        if (!lastGeneratedAudioBlob) {
+            displayStatusMessage("No audio has been generated yet to save.", "info");
+            return;
+        }
+        if (!currentUser || !currentUser.username || currentUser.username === 'None') {
+            displayStatusMessage("Please log in to save files to cloud storage.", 'error');
+            return;
+        }
+        displayStatusMessage("Saving audio to cloud storage...", "info");
+        const timestamp = new Date().toISOString().replace(/[:.-]/g, '');
+        const filename = `${currentUser.username}_${timestamp}.mp3`;
+        const formData = new FormData();
+        formData.append('file', lastGeneratedAudioBlob, filename);
+        formData.append('filename_override', filename);
+        const response = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.uploadFile, 'POST', formData, true);
+        if (response && response.message) {
+            displayStatusMessage("Audio saved to cloud successfully!", "success");
+        }
+    }
+
+    function downloadLastGeneratedAudio() {
+        if (!lastGeneratedAudioUrl) {
+            displayStatusMessage("No audio has been generated yet to download.", "info");
+            return;
+        }
+        const a = document.createElement('a');
+        a.href = lastGeneratedAudioUrl;
+        const timestamp = new Date().toISOString().replace(/[:.-]/g, '');
+        a.download = `synthesized_audio_${timestamp}.mp3`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        displayStatusMessage("Audio download started.", "success");
+    }
+
+    // --- Image Generation Function ---
+    async function handleGenerateImages() {
+        const text = textInput.value.trim();
+        if (!text) {
+            displayStatusMessage('Please enter some text in "Text to Speak" to generate images.', 'error');
+            return;
+        }
+        displayStatusMessage('Generating images... Please wait.', 'info');
+        const payload = {
+            text: text
+        };
+        const responseData = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.generateImages, 'POST', payload);
+        if (responseData && responseData.success && responseData.redirect_url) {
+            window.location.replace(responseData.redirect_url);
+        }
+    }
+
+    // --- Multi-speaker TTS Functionality ---
+    let currentPlayingSegmentAudio = null;
+
+    function initializeMultiSpeakerTTS() {
+        speakerSegmentsContainer = document.getElementById('speaker-segments-container');
+        addSpeakerButton = document.getElementById('add-speaker');
+        generateSpeechButton = document.getElementById('generate-speech');
+        multiSpeakerLoadingIndicator = document.getElementById('loading-indicator');
+        multiSpeakerErrorMessageDiv = document.getElementById('error-message');
+        multiSpeakerAudioPlayerContainer = document.getElementById('multispeaker-audio-player-container');
+        multiSpeakerAudioPlayer = multiSpeakerAudioPlayerContainer.querySelector('audio');
+        multiSpeakerDownloadLink = document.getElementById('multispeaker-download-link');
+
+        if (addSpeakerButton) addSpeakerButton.addEventListener('click', () => addSpeakerSegment());
+        if (generateSpeechButton) generateSpeechButton.addEventListener('click', handleMultiSpeakerSpeechGeneration);
+
+        fetchMultiSpeakerVoices();
+    }
+
+    async function fetchMultiSpeakerVoices() {
+        try {
+            const response = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.multispeakerVoices, 'GET');
+            if (response && Array.isArray(response)) {
+                availableMultiSpeakerVoices = response;
+                if (availableMultiSpeakerVoices.length === 0) showMultiSpeakerError('No MultiSpeaker voices found. Check backend.');
+                if (multiSpeakerCount === 0) addSpeakerSegment();
+            } else {
+                showMultiSpeakerError(`Failed to load voices: ${response ? response.error : 'Unknown error'}.`);
+            }
+        } catch (error) {
+            console.error("Error fetching multi-speaker voices:", error);
+            showMultiSpeakerError(`Failed to load multi-speaker voices. (${error.message})`);
+        }
+    }
+
+    function addSpeakerSegment(initialText = '', initialLang = '', initialVoice = '') {
+        multiSpeakerCount++;
+        const segmentDiv = document.createElement('div');
+        segmentDiv.classList.add('speaker-segment');
+        segmentDiv.dataset.speakerId = multiSpeakerCount;
+
+        segmentDiv.innerHTML = `
+            <div class="speaker-header">
+                <h3 class="speaker-name-display">Speaker ${multiSpeakerCount}</h3>
+                <input type="text" class="speaker-name-input" placeholder="Speaker ${multiSpeakerCount}" value="Speaker ${multiSpeakerCount}" style="display:none;">
+                <div class="speaker-actions">
+                    <button class="toggle-details" title="Toggle Details"><i class="fas fa-chevron-down"></i></button>
+                    <button class="play-segment-audio" title="Play Segment"><i class="fas fa-play"></i></button>
+                    <button class="duplicate-speaker" title="Duplicate Speaker"><i class="fas fa-copy"></i></button>
+                    ${multiSpeakerCount > 1 ? '<button class="remove-speaker" title="Remove Speaker"><i class="fas fa-times"></i></button>' : ''}
+                </div>
+            </div>
+            <div class="speaker-details-content">
+                <label for="text-speaker-${multiSpeakerCount}">Text:</label>
+                <textarea id="text-speaker-${multiSpeakerCount}" rows="3" placeholder="Enter text for speaker ${multiSpeakerCount}">${initialText}</textarea>
+                <div class="speaker-char-counter">0 characters</div>
+                <div class="speaker-controls-grid">
+                    <div class="select-wrapper">
+                        <label for="language-speaker-${multiSpeakerCount}">Language:</label>
+                        <select id="language-speaker-${multiSpeakerCount}"></select>
+                    </div>
+                    <div class="select-wrapper">
+                        <label for="voice-speaker-${multiSpeakerCount}">Voice:</label>
+                        <select id="voice-speaker-${multiSpeakerCount}"></select>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const speakerNameInput = segmentDiv.querySelector('.speaker-name-input');
+        const speakerNameDisplay = segmentDiv.querySelector('.speaker-name-display');
+        const speakerTextArea = segmentDiv.querySelector(`#text-speaker-${multiSpeakerCount}`);
+        const speakerCharCounter = segmentDiv.querySelector('.speaker-char-counter');
+        const languageSelect = segmentDiv.querySelector(`#language-speaker-${multiSpeakerCount}`);
+        const voiceSelect = segmentDiv.querySelector(`#voice-speaker-${multiSpeakerCount}`);
+        const toggleDetailsButton = segmentDiv.querySelector('.toggle-details');
+        const speakerDetailsContent = segmentDiv.querySelector('.speaker-details-content');
+        const playSegmentAudioButton = segmentDiv.querySelector('.play-segment-audio');
+        const duplicateSpeakerButton = segmentDiv.querySelector('.duplicate-speaker');
+        const removeSpeakerButton = segmentDiv.querySelector('.remove-speaker');
+
+        speakerNameInput.addEventListener('input', () => {
+            speakerNameDisplay.textContent = speakerNameInput.value || `Speaker ${multiSpeakerCount}`;
+        });
+        speakerTextArea.addEventListener('input', () => {
+            updateSpeakerCharCounter(speakerTextArea, speakerCharCounter);
+        });
+        updateSpeakerCharCounter(speakerTextArea, speakerCharCounter);
+
+        toggleDetailsButton.addEventListener('click', () => {
+            speakerDetailsContent.classList.toggle('collapsed');
+            toggleDetailsButton.querySelector('i').classList.toggle('fa-chevron-up');
+            toggleDetailsButton.querySelector('i').classList.toggle('fa-chevron-down');
+        });
+        if (multiSpeakerCount > 1) {
+            speakerDetailsContent.classList.add('collapsed');
+            toggleDetailsButton.querySelector('i').classList.add('fa-chevron-up');
+            toggleDetailsButton.querySelector('i').classList.remove('fa-chevron-down');
+        }
+
+        playSegmentAudioButton.addEventListener('click', () => {
+            playSingleSpeakerSegment(speakerTextArea.value, languageSelect.value, voiceSelect.value);
+        });
+
+        duplicateSpeakerButton.addEventListener('click', () => {
+            addSpeakerSegment(speakerTextArea.value, languageSelect.value, voiceSelect.value);
+        });
+
+        if (removeSpeakerButton) {
+            removeSpeakerButton.addEventListener('click', () => {
+                segmentDiv.remove();
+                document.querySelectorAll('.speaker-segment').forEach((el, index) => {
+                    const newIndex = index + 1;
+                    el.dataset.speakerId = newIndex;
+                    const nameDisplay = el.querySelector('.speaker-name-display');
+                    if (nameDisplay.textContent.startsWith("Speaker")) {
+                        nameDisplay.textContent = `Speaker ${newIndex}`;
+                    }
+                });
+                if (speakerSegmentsContainer.children.length === 0) {
+                    multiSpeakerCount = 0;
+                    addSpeakerSegment();
+                }
+            });
+        }
+
+        populateMultiSpeakerLanguageSelect(languageSelect, initialLang);
+        languageSelect.addEventListener('change', () => {
+            populateMultiSpeakerVoiceSelect(voiceSelect, languageSelect.value, initialVoice);
+        });
+        populateMultiSpeakerVoiceSelect(voiceSelect, languageSelect.value, initialVoice);
+
+        speakerSegmentsContainer.appendChild(segmentDiv);
+    }
+
+    function updateSpeakerCharCounter(textarea, counterDisplay) {
+        const currentLength = textarea.value.length;
+        counterDisplay.textContent = `${currentLength} characters`;
+        if (currentLength > remainingChars) {
+            counterDisplay.classList.add('limit-exceeded');
+        } else {
+            counterDisplay.classList.remove('limit-exceeded');
+        }
+    }
+
+    async function playSingleSpeakerSegment(text, languageCode, voiceName) {
+        if (!text.trim()) {
+            displayStatusMessage('Enter text for this speaker to preview.', 'info');
+            return;
+        }
+        if (!languageCode || !voiceName) {
+            displayStatusMessage('Select language and voice for this speaker to preview.', 'info');
+            return;
+        }
+
+        if (currentPlayingSegmentAudio) {
+            currentPlayingSegmentAudio.pause();
+            currentPlayingSegmentAudio.currentTime = 0;
+        }
+
+        displayStatusMessage('Previewing segment... Please wait.', 'info');
+        const payload = {
+            text,
+            voice: voiceName,
+            language_code: languageCode,
+            speaking_rate: 1.0
+        };
+        const responseData = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.synthesizeAudio, 'POST', payload);
+
+        if (responseData && responseData.audio_content_base64) {
+            const audioBlob = await (await fetch(`data:audio/mpeg;base64,${responseData.audio_content_base64}`)).blob();
+            const audioUrl = URL.createObjectURL(audioBlob);
+
+            currentPlayingSegmentAudio = new Audio(audioUrl);
+            currentPlayingSegmentAudio.play();
+            displayStatusMessage('Segment preview playing.', 'success');
+
+            currentPlayingSegmentAudio.onended = () => {
+                displayStatusMessage('Segment preview finished.', 'info');
+                currentPlayingSegmentAudio = null;
+            };
+            currentPlayingSegmentAudio.onerror = (e) => {
+                displayStatusMessage('Error playing segment preview.', 'error');
+                console.error('Segment audio error:', e);
+                currentPlayingSegmentAudio = null;
+            };
+
+        } else {
+            displayStatusMessage('Failed to generate segment preview.', 'error');
+        }
+    }
+
+
+    async function fetchMultiSpeakerVoices() {
+        try {
+            const response = await callBackendApi(CLOUD_FUNCTION_ENDPOINTS.multispeakerVoices, 'GET');
+            if (response && Array.isArray(response)) {
+                availableMultiSpeakerVoices = response;
+                if (availableMultiSpeakerVoices.length === 0) showMultiSpeakerError('No MultiSpeaker voices found. Check backend.');
+                if (multiSpeakerCount === 0) addSpeakerSegment();
+            } else {
+                showMultiSpeakerError(`Failed to load voices: ${response ? response.error : 'Unknown error'}.`);
+            }
+        } catch (error) {
+            console.error("Error fetching multi-speaker voices:", error);
+            showMultiSpeakerError(`Failed to load multi-speaker voices. (${error.message})`);
+        }
+    }
+
+    function populateMultiSpeakerLanguageSelect(languageSelectElement, initialLang = '') {
+        languageSelectElement.innerHTML = '';
+        const uniqueLanguages = new Set();
+        const languageOptions = [];
+
+        if (availableMultiSpeakerVoices.length === 0) {
+            languageSelectElement.innerHTML = '<option value="">No languages available</option>';
+            languageSelectElement.disabled = true;
+            return;
+        }
+
+        availableMultiSpeakerVoices.forEach(voice => {
+            voice.language_codes.forEach(langCode => {
+                if (!uniqueLanguages.has(langCode)) {
+                    uniqueLanguages.add(langCode);
+                    const displayName = commonLanguageDisplayNames[langCode] || langCode;
+                    languageOptions.push({
+                        value: langCode,
+                        text: displayName
+                    });
+                }
+            });
+        });
+
+        languageOptions.sort((a, b) => a.text.localeCompare(b.text));
+        languageOptions.forEach(lang => {
+            const option = document.createElement('option');
+            option.value = lang.value;
+            option.textContent = lang.text;
+            languageSelectElement.appendChild(option);
+        });
+
+        if (initialLang && languageSelectElement.querySelector(`option[value="${initialLang}"]`)) {
+            languageSelectElement.value = initialLang;
+        } else if (languageSelectElement.querySelector('option[value="en-US"]')) {
+            languageSelectElement.value = "en-US";
+        } else if (languageSelectElement.options.length > 0) {
+            languageSelectElement.value = languageSelectElement.options[0].value;
+        }
+    }
+
+    function populateMultiSpeakerVoiceSelect(selectElement, selectedLanguageCode, initialVoice = '') {
+        selectElement.innerHTML = '';
+        const filteredVoices = availableMultiSpeakerVoices.filter(voice =>
+            voice.language_codes.includes(selectedLanguageCode)
+        );
+
+        if (filteredVoices.length === 0) {
+            selectElement.innerHTML = '<option value="">No voices available for this language</option>';
+            selectElement.disabled = true;
+            return;
+        }
+
+        selectElement.disabled = false;
+        filteredVoices.forEach(voice => {
+            const option = document.createElement('option');
+            option.value = voice.name;
+            option.textContent = `${voice.name} (${voice.ssml_gender}, ${voice.natural_sample_rate_hertz / 1000} kHz)`;
+            selectElement.appendChild(option);
+        });
+        if (initialVoice && selectElement.querySelector(`option[value="${initialVoice}"]`)) {
+            selectElement.value = initialVoice;
+        } else if (filteredVoices.length > 0) {
+            selectElement.value = filteredVoices[0].name;
+        }
+    }
+
+    async function handleMultiSpeakerSpeechGeneration() {
+        showMultiSpeakerLoading();
+        hideMultiSpeakerError();
+        hideMultiSpeakerAudioPlayer();
+        const segments = [];
+        const speakerDivs = speakerSegmentsContainer.querySelectorAll('.speaker-segment');
+        let totalCharacters = 0;
+
+        for (const div of speakerDivs) {
+            const text = div.querySelector('textarea').value.trim();
+            const languageSelectElement = div.querySelector('select[id^="language-speaker-"]');
+            const voiceSelectElement = div.querySelector('select[id^="voice-speaker-"]');
+            const languageCode = languageSelectElement ? languageSelectElement.value : '';
+            const voiceName = voiceSelectElement ? voiceSelectElement.value : '';
+
+            if (text && voiceName && languageCode && text.length > 0) {
+                segments.push({
+                    text,
+                    voice_name: voiceName,
+                    language_code: languageCode
+                });
+                totalCharacters += text.length;
+            } else {
+                console.warn(`Skipping incomplete speaker segment: Speaker ID ${div.dataset.speakerId}`);
+            }
+        }
+
+        if (segments.length === 0) {
+            showMultiSpeakerError('Please enter text and select a voice and language for at least one speaker with valid text.');
+            hideMultiSpeakerLoading();
+            return;
+        }
+        if (totalCharacters > remainingChars) {
+            showMultiSpeakerError(`Character limit exceeded. Your plan has ${remainingChars.toLocaleString()} chars remaining, this request uses ${totalCharacters.toLocaleString()}.`);
+            hideMultiSpeakerLoading();
+            return;
+        }
+
+        try {
+            const responseData = await callBackendApi(
+                CLOUD_FUNCTION_ENDPOINTS.multispeakerSynthesize, 'POST', {
+                    segments,
+                    pause_duration_ms: 750
+                }
+            );
+            if (responseData && responseData.audio_content_base64) {
+                const audioBlob = await (await fetch(`data:audio/mpeg;base64,${responseData.audio_content_base64}`)).blob();
+                const audioUrl = URL.createObjectURL(audioBlob);
+                multiSpeakerAudioPlayer.src = audioUrl;
+                multiSpeakerDownloadLink.href = audioUrl;
+                const timestamp = new Date().toISOString().replace(/[:.-]/g, '');
+                multiSpeakerDownloadLink.download = `multispeaker_podcast_${timestamp}.mp3`;
+                showMultiSpeakerAudioPlayer();
+                displayStatusMessage('Multi-speaker speech synthesized successfully!', 'success');
+                updateUsageDashboard(responseData.newCharsUsed);
+            } else {
+                console.error('Multi-speaker synthesis failed: Audio content missing or responseData is null.', responseData);
+                showMultiSpeakerError('Failed to generate speech. Please check your inputs and network.');
+            }
+        } catch (error) {
+            console.error("Error generating multi-speaker speech:", error);
+            showMultiSpeakerError(`Failed to generate speech: ${error.message}`);
+        } finally {
+            hideMultiSpeakerLoading();
+        }
+    }
+
+    function showMultiSpeakerLoading() {
+        if (multiSpeakerLoadingIndicator) multiSpeakerLoadingIndicator.style.display = 'block';
+        if (generateSpeechButton) generateSpeechButton.disabled = true;
+    }
+
+    function hideMultiSpeakerLoading() {
+        if (multiSpeakerLoadingIndicator) multiSpeakerLoadingIndicator.style.display = 'none';
+        if (generateSpeechButton) generateSpeechButton.disabled = false;
+    }
+
+    function showMultiSpeakerError(message) {
+        if (multiSpeakerErrorMessageDiv) {
+            multiSpeakerErrorMessageDiv.textContent = message;
+            multiSpeakerErrorMessageDiv.style.display = 'block';
+        }
+    }
+
+    function hideMultiSpeakerError() {
+        if (multiSpeakerErrorMessageDiv) multiSpeakerErrorMessageDiv.style.display = 'none';
+    }
+
+    function showMultiSpeakerAudioPlayer() {
+        if (multiSpeakerAudioPlayerContainer) multiSpeakerAudioPlayerContainer.style.display = 'block';
+        if (multiSpeakerAudioPlayer) {
+            multiSpeakerAudioPlayer.load();
+            multiSpeakerAudioPlayer.play();
+        }
+    }
+
+    function hideMultiSpeakerAudioPlayer() {
+        if (multiSpeakerAudioPlayerContainer) multiSpeakerAudioPlayerContainer.style.display = 'none';
+        if (multiSpeakerAudioPlayer) {
+            multiSpeakerAudioPlayer.pause();
+            multiSpeakerAudioPlayer.src = '';
+        }
+    }
+
+
+    // --- Event Listeners Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialSection = urlParams.get('section') || 'home';
+        showSection(initialSection);
+
+        const greetingElement = document.querySelector('.greeting');
+        if (greetingElement) {
+            const now = new Date();
+            const hours = now.getHours();
+            let timeOfDay = '';
+            if (hours < 12) timeOfDay = 'Good morning';
+            else if (hours < 18) timeOfDay = 'Good afternoon';
+            else timeOfDay = 'Good evening';
+            greetingElement.textContent = `${timeOfDay}, {{ user_info.display_name }}!`;
+        }
+
+        document.querySelectorAll('.nav-link, .feature-card').forEach(element => {
+            element.addEventListener('click', (e) => {
+                const functionality = e.currentTarget.dataset.functionality;
+                if (functionality === 'manage-plan') {
+                    return;
+                }
+                e.preventDefault();
+                showSection(functionality);
+            });
+        });
+
+        if (profileTrigger) profileTrigger.addEventListener('click', () => profileModal.style.display = 'flex');
+        if (closeProfileModalButton) closeProfileModalButton.addEventListener('click', () => profileModal.style.display = 'none');
+        if (logoutButtonRef) {
+            logoutButtonRef.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const response = await fetch('/auth/logout', {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                if (data.success) {
+                    window.location.replace('/intro');
+                } else {
+                    console.error('Logout failed:', data.error);
+                    alert('Logout failed: ' + (data.error || 'Unknown error.'));
+                }
+            });
+        }
+        window.addEventListener('click', (event) => {
+            const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+            const shareModal = document.getElementById('shareModal');
+            const profileModal = document.getElementById('profileModal');
+
+            if (event.target == confirmDeleteModal) confirmDeleteModal.style.display = 'none';
+            if (event.target == shareModal) shareModal.style.display = 'none';
+            if (event.target == profileModal) profileModal.style.display = 'none';
+        });
+
+        if (textInput) {
+            textInput.addEventListener('input', updateCharCounter);
+            updateCharCounter();
+        }
+        if (directFileUploadInput) {
+            directFileUploadInput.addEventListener('change', async () => {
+                if (directFileUploadInput.files.length > 0) {
+                    const file = directFileUploadInput.files[0];
+                    directFileNameDisplay.textContent = file.name;
+                    textInput.value = '';
+                    textInput.placeholder = 'Extracting text...';
+                    textInput.disabled = true;
+                    synthesizeButton.disabled = true;
+                    if (generateImagesButton) generateImagesButton.disabled = true;
+
+                    await synthesizeAudioFromDirectUpload(file);
+
+                    textInput.disabled = false;
+                    textInput.placeholder = 'Enter text here...';
+                    updateCharCounter();
+                } else {
+                    directFileNameDisplay.textContent = 'No file chosen';
+                    textInput.disabled = false;
+                    textInput.placeholder = 'Enter text here...';
+                    textInput.value = '';
+                    updateCharCounter();
+                }
+            });
+        }
+        if (synthesizeButton) synthesizeButton.addEventListener('click', async () => {
+            if (directFileUploadInput && directFileUploadInput.files.length > 0) {
+                await synthesizeAudioFromDirectUpload(directFileUploadInput.files[0]);
+            } else {
+                await synthesizeAudio(textInput.value);
+            }
+        });
+        if (generateImagesButton) generateImagesButton.addEventListener('click', handleGenerateImages);
+        if (downloadGeneratedAudio) downloadGeneratedAudio.addEventListener('click', downloadLastGeneratedAudio);
+
+
+        let currentPlayingAudio = null;
+        let currentPlayingFileItem = null;
+        if (fileList) {
+            fileList.addEventListener('click', async (e) => {
+                const targetButton = e.target.closest('button');
+                if (!targetButton) return;
+                const listItem = targetButton.closest('.file-item');
+                const fileName = listItem?.dataset.fileName;
+                if (!fileName) return;
+
+                if (targetButton.classList.contains('play-audio-button')) {
+                    const playButton = targetButton;
+                    const pauseButton = listItem.querySelector('.pause-audio-button');
+                    if (currentPlayingAudio && currentPlayingFileItem && currentPlayingFileItem !== listItem) {
+                        currentPlayingAudio.pause();
+                        const prevPlayButton = currentPlayingFileItem.querySelector('.play-audio-button');
+                        const prevPauseButton = currentPlayingFileItem.querySelector('.pause-audio-button');
+                        if (prevPlayButton) prevPlayButton.style.display = 'inline-block';
+                        if (prevPauseButton) prevPauseButton.style.display = 'none';
+                    }
+                    if (!currentPlayingAudio || currentPlayingFileItem !== listItem || currentPlayingAudio.paused) {
+                        let audioUrl = playButton.dataset.fileUrl;
+                        if (!audioUrl) {
+                            displayStatusMessage('Getting audio link...', 'info');
+                            const response = await fetch('/api/' + CLOUD_FUNCTION_ENDPOINTS.generatePublicUrl, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-Requested-With': 'XMLHttpRequest'
+                                },
+                                body: JSON.stringify({
+                                    fileName: fileName,
+                                    userId: currentUser.username
+                                })
+                            });
+                            const data = await response.json();
+                            if (data && data.publicUrl) {
+                                audioUrl = data.publicUrl;
+                                playButton.dataset.fileUrl = audioUrl;
+                                displayStatusMessage('Audio link retrieved.', 'success');
+                            } else {
+                                displayStatusMessage('Failed to get audio link for playback.', 'error');
+                                console.error('Error fetching signed URL for playback:', data);
+                                return;
+                            }
+                        }
+                        if (!currentPlayingAudio) currentPlayingAudio = new Audio();
+                        currentPlayingAudio.src = audioUrl;
+                        currentPlayingFileItem = listItem;
+                        currentPlayingAudio.onended = () => {
+                            playButton.style.display = 'inline-block';
+                            pauseButton.style.display = 'none';
+                            displayStatusMessage('Audio playback finished.', 'info');
+                        };
+                        currentPlayingAudio.onerror = (errorEvent) => {
+                            displayStatusMessage('Error playing audio. File might be corrupted or link expired.', 'error');
+                            console.error('Audio playback error:', errorEvent);
+                            playButton.style.display = 'inline-block';
+                            pauseButton.style.display = 'none';
+                            currentPlayingAudio = null;
+                            currentPlayingFileItem = null;
+                        };
+                        currentPlayingAudio.play().then(() => {
+                            playButton.style.display = 'none';
+                            pauseButton.style.display = 'inline-block';
+                            displayStatusMessage('Playing audio...', 'info');
+                        })
+                            .catch(error => {
+                                displayStatusMessage('Failed to play audio. Browser autoplay policy, invalid audio, or network issue.', 'error');
+                                console.error('Audio play failed:', error);
+                                playButton.style.display = 'inline-block';
+                                pauseButton.style.display = 'none';
+                                currentPlayingAudio = null;
+                                currentPlayingFileItem = null;
+                            });
+                    }
+                } else if (targetButton.classList.contains('pause-audio-button')) {
+                    const playButton = listItem.querySelector('.play-audio-button');
+                    const pauseButton = targetButton;
+                    if (currentPlayingAudio && !currentPlayingAudio.paused && currentPlayingFileItem === listItem) {
+                        currentPlayingAudio.pause();
+                        playButton.style.display = 'inline-block';
+                        pauseButton.style.display = 'none';
+                        displayStatusMessage('Audio paused.', 'info');
+                    }
+                } else if (targetButton.classList.contains('share-button')) {
+                    showShareModal(fileName);
+                } else if (targetButton.classList.contains('delete-button')) {
+                    showConfirmDeleteModal(fileName);
+                }
+            });
+            fileList.addEventListener('change', (e) => {
+                if (e.target.classList.contains('file-select-checkbox')) {
+                    const checkbox = e.target;
+                    const filePath = checkbox.dataset.filePath;
+                    if (checkbox.checked) selectedFiles.add(filePath);
+                    else selectedFiles.delete(filePath);
+                    updateDeleteMergeButtonsVisibility();
+                }
+            });
+        }
+        if (fileSearchButton) {
+            fileSearchButton.addEventListener('click', () => {
+                const query = fileSearchInput.value.trim();
+                if (query) {
+                    performSearch(query);
+                } else {
+                    displayStatusMessage("Please enter a search query.", 'info');
+                    searchResultsList.innerHTML = '';
+                    searchResultsList.style.display = 'none';
+                    fileList.style.display = 'block';
+                    fetchFiles();
+                }
+            });
+            fileSearchInput.addEventListener('keyup', (e) => {
+                if (e.target.value.trim() === '') {
+                    searchResultsList.innerHTML = '';
+                    searchResultsList.style.display = 'none';
+                    fileList.style.display = 'block';
+                    fetchFiles();
+                }
+                if (e.key === 'Enter') {
+                    const query = e.target.value.trim();
+                    if (query) {
+                        performSearch(query);
+                    }
+                }
+            });
+        }
+        if (deleteSelectedAudiosButton) deleteSelectedAudiosButton.addEventListener('click', handleDeleteSelectedAudios);
+        if (mergeSelectedAudiosButton) mergeSelectedAudiosButton.addEventListener('click', handleMergeSelectedAudios);
+
+        document.querySelectorAll('.modal .close-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.target.closest('.modal').style.display = 'none';
+            });
+        });
+
+        if (confirmDeleteButton) confirmDeleteButton.addEventListener('click', async () => await handleSingleDelete(fileToDelete));
+        if (cancelDeleteButton) cancelDeleteButton.addEventListener('click', () => {
+            if (confirmDeleteModal) confirmDeleteModal.style.display = 'none';
+            fileToDelete = null;
+        });
+
+        if (copyLinkButton) {
+            copyLinkButton.addEventListener('click', () => {
+                if (publicLinkInput) {
+                    publicLinkInput.select();
+                    document.execCommand('copy');
+                    displayStatusMessage('Link copied to clipboard!', 'info');
+                }
+            });
+        }
+        if (closeShareModalButton) {
+            closeShareModalButton.addEventListener('click', () => {
+                if (shareModal) shareModal.style.display = 'none';
+            });
+        }
+        if (closeConfirmDeleteModalButton) {
+            closeConfirmDeleteModalButton.addEventListener('click', () => {
+                if (confirmDeleteModal) confirmDeleteModal.style.display = 'none';
+            });
+        }
+
+        // New event listeners for sample audio cards
+document.querySelectorAll('.audio-players-grid').forEach(grid => {
+    grid.addEventListener('click', (e) => {
+        const playButton = e.target.closest('.play-overlay-button');
+        const pauseButton = e.target.closest('.pause-overlay-button');
+
+        if (playButton) {
+            const parentCard = playButton.closest('.media-player-card');
+            const audioPlayer = parentCard.querySelector('.sample-audio-player');
+            
+            // Pause any other playing audio on the page
+            document.querySelectorAll('.sample-audio-player').forEach(player => {
+                if (player !== audioPlayer && !player.paused) {
+                    player.pause();
+                    const otherCard = player.closest('.media-player-card');
+                    otherCard.querySelector('.play-overlay-button').style.display = 'block';
+                    otherCard.querySelector('.pause-overlay-button').style.display = 'none';
+                }
+            });
+
+            audioPlayer.play();
+            playButton.style.display = 'none';
+            parentCard.querySelector('.pause-overlay-button').style.display = 'block';
+            
+            audioPlayer.onended = () => {
+                playButton.style.display = 'block';
+                parentCard.querySelector('.pause-overlay-button').style.display = 'none';
+            };
+        } else if (pauseButton) {
+            const parentCard = pauseButton.closest('.media-player-card');
+            const audioPlayer = parentCard.querySelector('.sample-audio-player');
+            
+            audioPlayer.pause();
+            pauseButton.style.display = 'none';
+            parentCard.querySelector('.play-overlay-button').style.display = 'block';
+        }
+    });
+});
+        if (currentSpeakingRateValue && speakingRateInput) {
+            currentSpeakingRateValue.textContent = parseFloat(speakingRateInput.value).toFixed(2) + "x";
+            speakingRateInput.addEventListener('input', () => {
+                currentSpeakingRateValue.textContent = parseFloat(speakingRateInput.value).toFixed(2) + "x";
+            });
+        }
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+const setTheme = (theme) => {
+    document.body.classList.remove('light-theme', 'dark-theme');
+    document.body.classList.add(theme);
+    localStorage.setItem('theme', theme);
+    if (themeToggleIcon) {
+        if (theme === 'dark-theme') {
+            themeToggleIcon.classList.remove('fa-moon');
+            themeToggleIcon.classList.add('fa-sun');
+        } else {
+            themeToggleIcon.classList.remove('fa-sun');
+            themeToggleIcon.classList.add('fa-moon');
+        }
+    }
+};
+const savedTheme = localStorage.getItem('theme') || 'light-theme';
+setTheme(savedTheme);
+if (themeToggleIcon) {
+    themeToggleIcon.addEventListener('click', () => {
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark-theme') setTheme('light-theme');
+        else setTheme('dark-theme');
+    });
+}
+        if (copyLinkButton) {
+            copyLinkButton.addEventListener('click', () => {
+                if (publicLinkInput) {
+                    publicLinkInput.select();
+                    document.execCommand('copy');
+                    displayStatusMessage('Link copied to clipboard!', 'info');
+                }
+            });
+        }
+        if (closeShareModalButton) {
+            closeShareModalButton.addEventListener('click', () => {
+                if (shareModal) shareModal.style.display = 'none';
+            });
+        }
+        if (closeConfirmDeleteModalButton) {
+            closeConfirmDeleteModalButton.addEventListener('click', () => {
+                if (confirmDeleteModal) confirmDeleteModal.style.display = 'none';
+            });
+        }
+
+        // NEW: Filter button event listeners
+        document.querySelectorAll('.filter-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+                // Add active class to the clicked button
+                this.classList.add('active');
+                
+                const filterCategory = this.dataset.filter;
+                // Clear search input when a filter button is clicked
+                fileSearchInput.value = '';
+                searchResultsList.style.display = 'none'; // Hide search results
+                fileList.style.display = 'block'; // Show the main file list
+                displayFilteredFiles(filterCategory);
+            });
+        });
+
+
+    });
+</script>
+</body>
+</html>

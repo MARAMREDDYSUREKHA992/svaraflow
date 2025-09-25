@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Images - Pragyashal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Root Variables for Consistent Styling (ElevenLabs Inspired for consistency) --- */
+        :root {
+            --primary-bg: #f0f2f5; 
+            --secondary-bg: #ffffff; 
+            --sidebar-bg: #f8f9fa; 
+            --border-color: #e0e0e0; 
+            --text-color: #333333; 
+            --text-light: #6c757d; 
+            --accent-purple: #8A2BE2; /* Changed from accent-blue to a brighter purple */
+            --accent-purple-dark: #6A1FB2; /* Darker shade for gradients/hover */
+            --accent-green: #28a745; 
+            --shadow-sm: rgba(0, 0, 0, 0.05); 
+            --border-radius: 12px; 
+            --card-hover-scale: 1.02; 
+
+            /* Specific Button Colors for consistency where needed */
+            --button-primary: var(--accent-purple); /* Using the new accent purple */
+            --button-primary-dark: var(--accent-purple-dark);
+            --button-orange: #ff8c00;
+            --button-orange-dark: #e67e00;
+            --button-red: #f44336;
+            --button-green: #4CAF50;
+            --white: #ffffff;
+        }
+
+        /* Dark Theme Variables */
+        body.dark-theme {
+            --primary-bg: #1e2025; 
+            --secondary-bg: #2d303a; 
+            --sidebar-bg: #272a30; 
+            --border-color: #3e424c; 
+            --text-color: #e0e0e0; 
+            --text-light: #adb5bd; 
+            --accent-purple: #9370DB; /* Lighter purple for dark theme accent */
+            --accent-purple-dark: #7B68EE; /* Darker purple for dark theme gradients/hover */
+            --accent-green: #66bb6a; 
+            --shadow-sm: rgba(0, 0, 0, 0.2); 
+
+            --button-primary: var(--accent-purple);
+            --button-primary-dark: var(--accent-purple-dark);
+            --button-orange: #ff9800;
+            --button-orange-dark: #e68a00;
+            --button-red: #ef5350;
+            --button-green: #66bb6a;
+        }
+
+        /* Global Body Styling */
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            min-height: 100vh;
+            box-sizing: border-box;
+            line-height: 1.6;
+            overflow: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--secondary-bg);
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Sidebar styles from new-home-page for consistency */
+        .sidebar-left {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px var(--shadow-sm);
+            flex-shrink: 0;
+        }
+        .sidebar-left .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-purple); /* Using the new accent purple */
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .functionality-menu ul { list-style: none; padding: 0; margin: 0; }
+        .functionality-menu li { margin-bottom: 0.5rem; }
+        .functionality-menu li a {
+            display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem;
+            border-radius: var(--border-radius); color: var(--text-color); text-decoration: none;
+            transition: background-color 0.2s, color 0.2s; background-color: transparent;
+        }
+        .functionality-menu li a i { font-size: 1.1em; color: var(--text-color); }
+        .functionality-menu li a:hover { background-color: var(--border-color); color: var(--accent-purple); } /* Changed hover color to accent-purple */
+        .functionality-menu li.active a { background-color: var(--accent-purple); color: var(--white); font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .functionality-menu li.active a i { color: var(--white); }
+        .functionality-menu li.separator { border-top: 1px solid var(--border-color); margin: 1.5rem 0; }
+        .profile-section {
+            margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 1.5rem;
+            text-align: center; cursor: pointer; transition: background-color 0.2s;
+        }
+        .profile-section:hover { background-color: var(--border-color); border-radius: var(--border-radius); }
+        .profile-section img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-purple); } /* Changed border to accent-purple */
+        .profile-section h4 { margin: 0.5rem 0 0.25rem; font-size: 1rem; font-weight: 600; color: var(--text-color); }
+        .profile-section p { margin: 0; font-size: 0.8rem; color: var(--text-light); }
+
+
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem 2rem 4rem;
+            overflow-y: auto;
+        }
+        .header-section {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+        .main-content h1 {
+            color: var(--text-color);
+            font-size: 2rem;
+            margin: 0;
+        }
+        /* Flash messages */
+        .flash-messages {
+            margin-bottom: 1.5rem;
+        }
+        .flash {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+        .flash.success { 
+            background-color: #d4edda; 
+            border-color: #c3e6cb; 
+            color: #155724; 
+        }
+        .flash.error { 
+            background-color: #f8d7da; 
+            border-color: #f5c6cb; 
+            color: #721c24; 
+        }
+        .flash.info { 
+            background-color: #d1ecf1; 
+            border-color: #bee5eb; 
+            color: #0c5460; 
+        }
+
+        /* Image Results Specific Styles */
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--accent-purple); /* Changed spinner color to accent-purple */
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .status-text {
+            font-size: 0.9em;
+            color: var(--text-color);
+            margin-top: 10px;
+        }
+        .image-card .error-message {
+            color: var(--button-red);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .image-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow-sm);
+            background-color: var(--secondary-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 350px;
+        }
+        .image-card img {
+            max-width: 100%;
+            max-height: 250px;
+            display: block;
+            border-radius: 8px;
+            margin: 15px auto;
+        }
+        .image-card .close-image-card-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2em;
+            color: #666;
+            transition: background-color 0.2s, color 0.2s;
+            z-index: 10;
+        }
+        .image-card .close-image-card-button:hover {
+            background-color: var(--button-red);
+            color: white;
+        }
+        body.dark-theme .image-card .close-image-card-button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #ccc;
+        }
+        .image-card h3 {
+            font-size: 1.1em;
+            margin: 0;
+            color: var(--text-color);
+        }
+        .image-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .overall-download-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .overall-download-section .generate-button {
+            padding: 12px 25px;
+            font-size: 1em;
+            background-image: linear-gradient(to right, var(--button-primary), var(--button-primary-dark)); /* Using generic primary button colors */
+        }
+        .overall-download-section .generate-button i {
+            margin-right: 8px;
+        }
+        /* The main container for the content on the home page and image results page */
+        .input-section {
+            background-color: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+        /* Styles for the single Download button within an image card */
+        .download-single-image-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            background-image: linear-gradient(to right, var(--accent-green), #388e3c);
+            color: var(--white);
+            border: 1px solid var(--accent-green);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        .download-single-image-button i {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+        .download-single-image-button:hover {
+            background-image: linear-gradient(to right, #388e3c, #2e7d32);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
+        }
+        .download-single-image-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+        }
+        body.dark-theme .download-single-image-button {
+            background-image: linear-gradient(to right, var(--accent-green), #388e3c);
+            color: var(--white);
+            border: 1px solid var(--accent-green);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        body.dark-theme .download-single-image-button:hover {
+            background-image: linear-gradient(to right, #388e3c, #2e7d32);
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
+        }
+
+        /* Profile Modal specific styles (from original style.css, adapted) */
+        #profileModal .modal-content {
+            max-width: 650px;
+            text-align: left;
+            padding: 2rem;
+        }
+        #profileModal .modal-content h2 {
+            text-align: center;
+            color: var(--accent-purple); /* Changed to accent-purple */
+            margin-bottom: 1.5rem;
+            font-size: 1.8em;
+        }
+        #profileModal .modal-content h2 i {
+            margin-right: 0.5rem;
+            color: var(--accent-purple); /* Changed to accent-purple */
+        }
+        .current-plan-summary-modal {
+            background-color: var(--primary-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .current-plan-summary-modal p {
+            margin: 0.5rem 0;
+            font-size: 0.95em;
+            color: var(--text-color);
+        }
+        .current-plan-summary-modal strong {
+            color: var(--text-color);
+        }
+        .upgrade-now-button-modal {
+            background-image: linear-gradient(to right, var(--button-orange), var(--button-orange-dark));
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: background-image 0.3s ease, transform 0.2s ease;
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-top: 1rem;
+        }
+        .upgrade-now-button-modal:hover {
+            background-image: linear-gradient(to right, var(--button-orange-dark), #cc3700);
+            transform: translateY(-1px);
+        }
+        .profile-modal-logout-container {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar-left">
+            <div class="logo">Pragyashal</div>
+            <nav class="functionality-menu">
+                <ul>
+                    <li><a href="{{ url_for('main.home_page') }}" data-functionality="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="{{ url_for('main.home_page', section='hd-voice-generation') }}"><i class="fas fa-volume-up"></i> Text to Speech</a></li>
+                    <li><a href="{{ url_for('main.home_page', section='multispeaker-podcast') }}"><i class="fas fa-podcast"></i> Multi-voice</a></li>
+                    <li><a href="{{ url_for('main.home_page', section='your-files') }}"><i class="fas fa-folder"></i> Your Files</a></li>
+                    <li class="separator"></li>
+                    <li><a href="{{ url_for('main.select_plan_page') }}" data-functionality="manage-plan"><i class="fas fa-dollar-sign"></i> Manage Plan & Billing</a></li>
+                    <li><a href="{{ url_for('main.home_page', section='view-documentation') }}"><i class="fas fa-book"></i> View Documentation</a></li>
+                    <li class="separator"></li>
+                </ul>
+            </nav>
+            <div class="profile-section" id="profileTrigger">
+                <img src="{{ user_info.profile_pic_url or 'https://placehold.co/50x50/cccccc/333333?text=👤' }}" alt="Profile Picture">
+                <h4>{{ user_info.display_name }}</h4>
+                <p>{{ user_info.email }}</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="header-section">
+                <h1>Generated Images</h1>
+            </div>
+            <div class="flash-messages">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <div class="input-section">
+                <pre id="initialPrompts" style="display:none;">{{ prompts | tojson }}</pre>
+
+                <div class="image-results-grid">
+                    {% if not prompts %}
+                        <p>No images were generated. Please go back and try generating some text-based images.</p>
+                    {% endif %}
+                </div>
+
+                <div id="statusMessage" class="status-message"></div>
+
+                {% if prompts %}
+                <div class="overall-download-section">
+                    <button id="downloadAllImagesButton" class="generate-button">
+                        <i class="fas fa-download"></i> Download All Images (.zip)
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+
+        </main>
+
+        <aside class="sidebar-right">
+            <div class="settings-section">
+                <div class="theme-toggle-icon-wrapper">
+                    <i id="themeToggleIcon" class="fas fa-moon theme-toggle-icon"></i>
+                </div>
+                <h3>Plan Summary</h3>
+                <div class="current-plan-summary-modal">
+                    <p class="plan-modal-detail"><strong>Current Plan:</strong> {{ plan.name }}</p>
+                    <p class="plan-modal-detail"><strong>Used:</strong> {{ "{:,}".format(characters_used) }} chars</p>
+                    <p class="plan-modal-detail"><strong>Remaining:</strong> {{ "{:,}".format(plan_limit - characters_used) }} chars</p>
+                    <a href="{{ url_for('main.select_plan_page') }}" class="upgrade-now-button-modal">Manage Plan</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeProfileModal">&times;</span>
+            <h2><i class="fas fa-user-circle"></i> Your Profile & Billing</h2>
+            <div class="profile-details-section">
+                <h3>Account Information</h3>
+                <p><strong>Name:</strong> {{ user_info.display_name }}</p>
+                <p><strong>Email:</strong> {{ user_info.email }}</p>
+                <div class="profile-modal-logout-container">
+                    <a href="#" id="logoutButton" class="logout-profile-button" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+            <div class="current-plan-summary-modal">
+                <h3>Current Plan: {{ plan.name }}</h3>
+                <p class="plan-modal-detail"><strong>Limit:</strong> {{ "{:,}".format(plan_limit) }} characters</p>
+                <p class="plan-modal-detail"><strong>Used:</strong> {{ "{:,}".format(characters_used) }} characters</p>
+                <p class="plan-modal-detail"><strong>Remaining:</strong> {{ "{:,}".format(plan_limit - characters_used) }} characters</p>
+                {% if plan.price > 0 %}
+                    <p class="plan-modal-detail"><strong>Price:</strong> ₹{{ "{:,.2f}".format(plan.price) }} / month</p>
+                {% else %}
+                    <p class="plan-modal-detail"><strong>Price:</strong> Free</p>
+                {% endif %}
+            </div>
+            {% if upgrade_plans %}
+            <div class="upgrade-options-section-modal">
+                <h3>Upgrade Your Plan</h3>
+                <ul class="upgrade-plan-list-modal">
+                    {% for plan_id, upgrade_plan_details in upgrade_plans.items() %}
+                        <li>
+                            <div class="plan-detail-item-modal">
+                                <span class="plan-modal-name">{{ upgrade_plan_details.name }}</span>
+                                <span class="plan-modal-limit">{{ "{:,}".format(upgrade_plan_details.limit) }} chars</span>
+                                <span class="plan-modal-price">₹{{ "{:,.0f}".format(upgrade_plan_details.price) }}</span>
+                                <a href="{{ url_for('main.select_plan_page', plan_id=plan_id) }}" class="upgrade-now-button-modal">Upgrade</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <p class="modal-note">Click "Manage Plan & Billing" in the left sidebar for full details.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    
+    <script>
+        // Global variables for user info (simulated from Flask context)
+        let currentUser = {
+            id: "{{ user_info.user_id }}",
+            username: "{{ user_info.username }}",
+            display_name: "{{ user_info.display_name }}",
+            email: "{{ user_info.email }}",
+            profile_pic_url: "{{ user_info.profile_pic_url }}"
+        };
+        // Ensure initialPlanLimit, charactersUsed are parsed as numbers if they come from Jinja
+        let initialPlanLimit = parseInt("{{ plan_limit | tojson }}");
+        let initialCharactersUsed = parseInt("{{ characters_used | tojson }}");
+
+        const statusMessageDiv = document.getElementById('statusMessage');
+        const homePageUrl = "{{ url_for('main.home_page') }}";
+
+        function displayLocalStatusMessage(message, type = 'info') {
+            if (statusMessageDiv) {
+                statusMessageDiv.textContent = message;
+                statusMessageDiv.className = 'status-message';
+                statusMessageDiv.classList.add(type);
+                statusMessageDiv.style.display = 'block';
+                if (type !== 'error') {
+                    setTimeout(() => { statusMessageDiv.style.display = 'none'; }, 5000);
+                }
+            } else {
+                console.warn("statusMessageDiv not found. Cannot display status message: " + message);
+            }
+        }
+
+        // --- Backend API Call (simplified for image results page only) ---
+        async function callBackendApiForSingleImage(prompt) {
+            const url = '/api/image/generate_images_single'; // Endpoint for single image generation
+            const options = {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest' // For Flask's request.is_xhr
+                },
+                body: JSON.stringify({ text: prompt })
+            };
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error || "HTTP error! status: " + response.status);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error("Error generating single image for prompt '" + prompt + "':", error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageResultsGrid = document.querySelector('.image-results-grid');
+            const downloadAllImagesButton = document.getElementById('downloadAllImagesButton');
+            const initialPromptsPre = document.getElementById('initialPrompts');
+
+            // --- Download All Images Functionality ---
+            if (downloadAllImagesButton) {
+                downloadAllImagesButton.addEventListener('click', async () => {
+                    displayLocalStatusMessage('Preparing to download all images...', 'info');
+                    const imageElements = document.querySelectorAll('.generated-image');
+                    if (imageElements.length === 0) {
+                        displayLocalStatusMessage('No images to download.', 'info');
+                        return;
+                    }
+                    const zip = new JSZip();
+                    let fileCount = 0;
+                    for (const imgEl of imageElements) {
+                        const base64Data = img.src.split(',')[1];
+                        const filenameAttr = imgEl.parentElement.querySelector('.download-single-image-button')?.dataset.filename || "generated_image_" + (fileCount + 1) + ".png";
+                        const fileName = filenameAttr.replace(/\s+/g, '_');
+                        zip.file(fileName, base64Data, { base64: true });
+                        fileCount++;
+                    }
+                    if (fileCount > 0) {
+                        zip.generateAsync({ type: "blob" }).then(function(content) {
+                            saveAs(content, "generated_images.zip");
+                            displayLocalStatusMessage('All images downloaded as ZIP!', 'success');
+                        }).catch(error => {
+                            console.error('Error zipping images:', error);
+                            displayLocalStatusMessage('Failed to zip images for download.', 'error');
+                        });
+                    } else {
+                        displayLocalStatusMessage('No images found to zip.', 'info');
+                    }
+                });
+            }
+
+            // --- Generate and Display Images on Load ---
+            if (initialPromptsPre) {
+                try {
+                    const initialPrompts = JSON.parse(initialPromptsPre.textContent);
+                    imageResultsGrid.innerHTML = '';
+                    
+                    initialPrompts.forEach(async (prompt, index) => {
+                        const card = document.createElement('div');
+                        card.className = 'image-card';
+                        
+                        // Create and append the initial loading state elements
+                        const closeButton = document.createElement('span');
+                        closeButton.className = 'close-image-card-button';
+                        closeButton.innerHTML = '<i class="fas fa-xmark"></i>';
+                        card.appendChild(closeButton);
+
+                        const h3 = document.createElement('h3');
+                        h3.textContent = 'Sentence:';
+                        card.appendChild(h3);
+
+                        const sentenceP = document.createElement('p');
+                        sentenceP.className = 'generated-sentence';
+                        sentenceP.textContent = prompt;
+                        card.appendChild(sentenceP);
+
+                        const spinner = document.createElement('div');
+                        spinner.className = 'loading-spinner';
+                        card.appendChild(spinner);
+
+                        const statusTextEl = document.createElement('p');
+                        statusTextEl.className = 'status-text';
+                        statusTextEl.textContent = 'Generating image...';
+                        card.appendChild(statusTextEl);
+                        
+                        imageResultsGrid.appendChild(card);
+                        
+                        // Close button behavior for individual cards (redirects to home)
+                        closeButton.addEventListener('click', () => {
+                            window.location.href = homePageUrl;
+                        });
+
+                        const result = await callBackendApiForSingleImage(prompt);
+                        
+                        if (result.success && result.image_base64) {
+                            // Update the elements with the generated content
+                            spinner.remove();
+                            statusTextEl.remove();
+
+                            const img = document.createElement('img');
+                            img.src = `data:image/png;base64,${result.image_base64}`;
+                            img.alt = 'Generated Image';
+                            img.className = 'generated-image';
+                            card.appendChild(img);
+
+                            const downloadButton = document.createElement('button');
+                            downloadButton.className = 'download-single-image-button action-button download-button';
+                            downloadButton.dataset.imageSrc = `data:image/png;base64,${result.image_base64}`;
+                            downloadButton.dataset.filename = `image_for_sentence_${index + 1}.png`;
+                            downloadButton.innerHTML = '<i class="fas fa-download"></i> Download';
+                            card.appendChild(downloadButton);
+
+                            downloadButton.addEventListener('click', function() {
+                                const imageUrl = this.dataset.imageSrc;
+                                const filename = this.dataset.filename;
+                                const a = document.createElement('a');
+                                a.href = imageUrl;
+                                a.download = filename;
+                                document.body.appendChild(a);
+                                a.click();
+                                document.body.removeChild(a);
+                                displayLocalStatusMessage("Downloading " + filename + "...", 'success');
+                            });
+                            
+                        } else {
+                            // Display the error
+                            spinner.remove();
+                            statusTextEl.textContent = "Error: " + (result.error || 'Failed to generate image.');
+                            statusTextEl.classList.add('error-message');
+                        }
+                    });
+                    displayLocalStatusMessage("All image generation requests sent.", 'info');
+                } catch (e) {
+                    displayLocalStatusMessage("Error parsing initial prompts: " + e.message, 'error');
+                    console.error("Error parsing initial prompts:", e);
+                }
+            }
+
+            // --- Modal and Theme Toggle (copied from home.html logic for consistency) ---
+            const profileModal = document.getElementById('profileModal');
+            const closeProfileModalButton = document.getElementById('closeProfileModal');
+            const logoutButton = document.getElementById('logoutButton');
+            const profileTrigger = document.getElementById('profileTrigger');
+            const themeToggleIcon = document.getElementById('themeToggleIcon');
+
+            // Profile Modal & Logout
+            if (profileTrigger) profileTrigger.addEventListener('click', () => { if(profileModal) profileModal.style.display = 'flex'; });
+            if (closeProfileModalButton) closeProfileModalButton.addEventListener('click', () => { if(profileModal) profileModal.style.display = 'none'; });
+            if (logoutButton) {
+                logoutButton.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const response = await fetch('/auth/logout', { method: 'POST' });
+                    const data = await response.json();
+                    if (data.success) {
+                        window.location.replace('/intro'); // Redirect to new intro page
+                    } else {
+                        console.error('Logout failed:', data.error);
+                        alert('Logout failed: ' + (data.error || 'Unknown error.'));
+                    }
+                });
+            }
+            // Close any modal on outside click (global listener)
+            window.addEventListener('click', (event) => {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    if (event.target == modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+
+            // Theme Toggle
+            const setTheme = (theme) => {
+                document.body.classList.remove('light-theme', 'dark-theme');
+                document.body.classList.add(theme);
+                localStorage.setItem('theme', theme);
+                if (themeToggleIcon) {
+                    if (theme === 'dark-theme') {
+                        themeToggleIcon.className = 'fas fa-sun theme-toggle-icon';
+                    } else {
+                        themeToggleIcon.className = 'fas fa-moon theme-toggle-icon';
+                    }
+                }
+            };
+            const savedTheme = localStorage.getItem('theme') || 'light-theme';
+            setTheme(savedTheme);
+            if (themeToggleIcon) {
+                themeToggleIcon.addEventListener('click', () => {
+                    const currentTheme = localStorage.getItem('theme');
+                    if (currentTheme === 'dark-theme') setTheme('light-theme');
+                    else setTheme('dark-theme');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
